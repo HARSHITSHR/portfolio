@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshit Shroff Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, calm and confident, dark and spacious like the reference
+   IDEA building a product: scattered pieces assemble into one solid thing as you scroll
+   PICTURE a fixed 3D scene of 27 brushed metal blocks that click together into a cube
+   COLOUR neutral near black ground in both themes, steel blocks, coral accent, white ink
+   TYPE Inter Tight 800 display + Inter text
+   LAYOUT full screen hero; card list on the left with a sticky story panel on the right; stacks on phones */
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f4f4f5;--mute:#a1a1a8;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--acc:#4f6bed;--ok:#4fd18b;--warn:#ffc857;--gr:#c7c7cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:400;letter-spacing:-.03em;margin-bottom:10px}
+h3{font-size:20px;font-weight:500;line-height:1.25}
+p{margin:0 0 14px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.page{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(64px,11vh,130px) max(5vw,16px)}
+.lede{color:var(--mute);margin:0 0 28px}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:64px max(5vw,16px)}
+.hero h1{font-size:clamp(50px,9vw,116px);font-weight:200;letter-spacing:-.045em;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.tag{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:clamp(15px,1.4vw,18px);letter-spacing:0;margin:20px auto 0;max-width:44ch;line-height:1.4;color:#d4d4da;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+.reveal{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(36vh,46vh) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding:0 max(5vw,16px)}
+.half{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:200;font-size:clamp(24px,3vw,44px);letter-spacing:-.02em;line-height:1.15;color:#e6e6ea;text-shadow:0 2px 24px rgba(0,0,0,.9);opacity:0;will-change:opacity,transform}
+.half.l{text-align:right}
+.half.r{text-align:left}
+@media(max-width:700px){.reveal{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr minmax(40vh,46vh) 1fr;gap:0;padding-block:6vh}.half.l,.half.r{text-align:center}.half.l{align-self:end}.half.r{align-self:start}}
+@media(prefers-reduced-motion:reduce){.half{opacity:1;transform:none}}
+.glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,11,.58)}
+.rv{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
+.ph{position:relative;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 12px,rgba(255,255,255,.02) 12px 24px),#151517;color:var(--mute);font-size:13px;text-align:center;overflow:hidden}
+.ph svg{width:28px;height:28px;display:block;margin:0 auto 6px;opacity:.7}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about .ph{aspect-ratio:3/4;border-radius:18px}
+.about .ph img{object-position:50% 100%}
+.about .ph.cut{background:radial-gradient(70% 60% at 50% 60%,rgba(79,107,237,.16),transparent 70%)}
+.about p{font-size:clamp(17px,1.6vw,19px);color:#dcdce1;line-height:1.75;max-width:58ch}
+.floater{border:0;border-radius:24px;padding:clamp(22px,4vw,48px)}
+#work h2{margin-bottom:32px}
+.split{display:grid;grid-template-columns:minmax(280px,430px) minmax(0,1fr);gap:4rem;align-items:start}
+.list{position:relative;display:flex;flex-direction:column;gap:1.25rem}
+.rail{position:absolute;left:-1.6rem;top:0;height:0;width:1px;background:rgba(255,255,255,.18)}
+.stub{position:absolute;left:-1.6rem;width:calc(1.6rem - 10px);height:1px;background:rgba(255,255,255,.18)}
+.stub::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.tile{position:relative}
+.tile::before{content:"";position:absolute;left:calc(-1.6rem - 1px);top:46px;width:1.6rem;height:1px;background:rgba(255,255,255,.18);transition:background .35s}
+.tile::after{content:"";position:absolute;left:calc(-1.6rem - 4px);top:43px;width:7px;height:7px;border-radius:50%;background:#2a2a30;border:1px solid rgba(255,255,255,.25);transition:background .35s,border-color .35s}
+.tile.on::before{background:var(--acc)}
+.tile.on::after,.tile:hover::after{background:var(--acc);border-color:var(--acc)}
+.tile{width:100%;display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid transparent;border-radius:20px;padding:1.6rem;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.tile:hover{transform:translateY(-4px) scale(1.01);background:var(--card2)}
+.tile.on{background:rgba(255,255,255,.12);border-color:rgba(79,107,237,.55)}
+.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tile .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mono{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(79,107,237,.14);color:var(--acc);font-family:"Inter Tight",sans-serif;font-weight:500;font-size:15px;overflow:hidden}
+.mono.logo{width:44px;height:44px;padding:4px;background:#fff;border-radius:12px}
+.mono.logo img{width:100%;height:100%;object-fit:contain}
+.mono img{width:100%;height:100%;object-fit:contain;display:block}
+.tile .org{opacity:.85;font-size:15.5px;margin-top:6px}
+.tile .when{opacity:.6;font-size:14.5px;margin-top:2px}
+.tile .sum{color:#cfcfd5;font-size:15px;margin:10px 0 0}
+.tile .more{margin-top:14px;font-weight:600;font-size:14.5px;color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.35);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.live{color:var(--ok)}.rev{color:var(--warn)}.bld{color:var(--acc)}.grade{color:var(--gr)}
+.side{position:sticky;top:12vh}
+.panel{position:relative;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:24px;max-width:620px;max-height:78vh;overflow:auto;overflow-x:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.panel.anim{animation:scaleIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+.empty{display:grid;place-items:center;min-height:300px;max-width:620px;border:1px dashed rgba(255,255,255,.14);border-radius:24px;color:var(--mute);font-size:15px;text-align:center;padding:24px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.shot{flex:0 0 100%;scroll-snap-align:start;height:300px}
+.shot img{object-position:top center}
+.gwrap{position:relative}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,11,.6);cursor:pointer;font-size:16px}
+.gbtn.l{left:10px}.gbtn.r{right:10px}
+.gbtn:focus-visible,.cls:focus-visible{outline:2px solid var(--acc)}
+.pb{padding:clamp(22px,3.4vw,40px)}
+.ph1{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.ph1 h3{font-size:clamp(24px,2.6vw,30px);font-weight:400;letter-spacing:-.025em}
+.cls{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border:0;background:none;color:rgba(255,255,255,.7);font-size:26px;cursor:pointer;border-radius:50%}
+.cls:hover{color:#fff;background:rgba(255,255,255,.08)}
+.rows{display:flex;flex-direction:column;gap:14px}
+.rows div span{display:block;font-size:13.5px;color:var(--mute)}
+.rows div p{margin:2px 0 0;font-size:16.5px}
+.story{margin-top:22px;line-height:1.8;color:#e4e4e8}
+.pb ul{margin:4px 0 0;padding-left:20px;color:#d2d2d8}
+.pb li{margin-bottom:7px}
+.pb li::marker{color:var(--acc)}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#ffffff;text-decoration:none;font-weight:600}
+.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cta.off{background:var(--card2);color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.case:hover{transform:translateY(-4px) scale(1.01);background:var(--card2);border-color:rgba(79,107,237,.45)}
+.case:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.case .cimgw{height:200px;overflow:hidden;border-bottom:1px solid var(--line);background:#151517}
+.case .cimgw img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s}
+.case:hover .cimgw img{transform:scale(1.04)}
+.cbrand{height:100%;display:grid;place-items:center;background:radial-gradient(80% 90% at 50% 40%,rgba(79,107,237,.22),transparent 70%),#111114}
+.cbrand img{width:auto!important;height:84px!important;object-fit:contain;background:#fff;border-radius:16px;padding:10px 14px}
+.case .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.case .ck{font-size:13.5px;color:var(--acc);font-weight:600;margin-bottom:8px}
+.case h3{font-size:24px;font-weight:400;letter-spacing:-.02em}
+.case .cq{color:#cfcfd5;font-size:15.5px;margin:10px 0 16px}
+.cstats{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:auto}
+.cstats div b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:26px;line-height:1.1;white-space:nowrap}
+.cstats div span{font-size:13.5px;color:var(--mute)}
+.case .more{margin-top:18px;color:var(--acc);font-weight:600;font-size:14.5px}
+.csveil{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);animation:fadeIn .3s ease-out}
+.csveil.out{animation:fadeOut .3s ease-in forwards}
+.cssheet{position:fixed;z-index:41;left:50%;top:50%;width:min(880px,calc(100% - 24px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#111114;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:csIn .5s cubic-bezier(.16,1,.3,1)}
+.cssheet.out{animation:csOut .25s ease-in forwards}
+@keyframes csIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes csOut{to{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
+.cssheet .xw{position:sticky;top:0;height:0;z-index:3}
+.cssheet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(17,17,20,.85);color:#fff;font-size:22px;cursor:pointer}
+.cssheet .x:focus-visible{outline:2px solid var(--acc)}
+.cshero{height:300px;overflow:hidden;border-bottom:1px solid var(--line)}
+.cshero img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.csb{padding:clamp(22px,4vw,48px);max-width:760px}
+.csb .ck{font-size:14px;color:var(--acc);font-weight:600}
+.csb h3{font-size:clamp(30px,4vw,44px);font-weight:300;letter-spacing:-.03em;margin:8px 0 10px}
+.csb .lead{font-size:18px;color:#dcdce1;line-height:1.6;margin:0 0 24px}
+.csmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;padding:18px 0;border-block:1px solid var(--line);margin-bottom:8px}
+.csmeta span{display:block;font-size:13px;color:var(--mute)}
+.csmeta p{margin:2px 0 0;font-size:15.5px}
+.csb h4{font-family:"Inter Tight",Inter,sans-serif;font-size:20px;font-weight:500;letter-spacing:-.01em;margin:30px 0 10px}
+.csb p.t{color:#dcdce1;line-height:1.75;margin:0 0 10px}
+.csb ul{margin:0;padding-left:20px;color:#d4d4da;line-height:1.65}
+.csb li{margin-bottom:8px}
+.csb li::marker{color:var(--acc)}
+.csb li b{color:#fff;font-weight:600}
+.csout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}
+.csout div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.csout b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:28px;line-height:1.1;color:#fff}
+.csout span{font-size:14px;color:var(--mute)}
+.csb .cta{margin-top:28px}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.cshero{height:200px}}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.kit div{padding:22px 22px 6px 0}
+.kit div+div{padding-left:22px;border-left:1px solid var(--line)}
+.kit h3{font-size:15px;font-weight:600;color:var(--acc);font-family:Inter,sans-serif;letter-spacing:0;margin-bottom:12px}
+.kit ul{list-style:none;margin:0;padding:0}
+.kit li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.kit li:last-child{border-bottom:0}
+.sublab{opacity:.7;font-size:15px;margin:8px 0 0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:2.5rem;margin-top:2rem}
+.cert{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.cert:hover{transform:translateY(-4px) scale(1.01);background:rgba(255,255,255,.12)}
+.cimg{display:block;width:100%;height:220px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.1);cursor:zoom-in;overflow:hidden;background:none}
+.cimg .ph{width:100%;height:100%;transition:transform .3s ease;background:#fff}
+.cimg .ph img{object-position:var(--pos,top left)}
+.cimg:hover .ph{transform:scale(1.05)}
+.cimg:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.cb{padding:1.8rem;flex:1;display:flex;flex-direction:column}
+.cb h3{font-size:18.5px;font-weight:600;letter-spacing:-.01em;font-family:Inter,sans-serif}
+.cb .iss{font-size:14px;opacity:.6;margin:6px 0 12px}
+.cb p{font-size:15px;line-height:1.6;opacity:.8;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{font-size:13px;padding:4px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;opacity:.8}
+.vfy{align-self:flex-start;margin-top:16px;font-size:14.5px;font-weight:600;color:var(--acc);text-decoration:none;padding:6px 0}
+.vfy:hover{text-decoration:underline}
+.vfy:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.textbtn{display:block;margin:2.5rem auto 0;min-height:44px;padding:0 16px;background:none;border:0;color:rgba(255,255,255,.75);cursor:pointer;font-size:16px;border-radius:10px}
+.textbtn:hover{color:var(--acc)}
+.textbtn:focus-visible{outline:2px solid var(--acc)}
+.lbox{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);animation:fadeIn .3s ease-out}
+.lbox.out{animation:fadeOut .3s ease-in forwards}
+.lbox .card{position:relative;width:clamp(300px,70vw,800px);height:clamp(380px,70vh,900px);max-width:calc(100vw - 32px);animation:certExpand .5s cubic-bezier(.34,1.56,.64,1)}
+.lbox.out .card{animation:certMinimize .3s cubic-bezier(.34,1.56,.64,1) forwards}
+.lbox .ph{width:100%;height:100%;border-radius:16px;border:1px solid rgba(255,255,255,.1);box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.lbox .ph img{object-fit:contain;background:#000}
+.lbox .x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:transform .3s,background .3s}
+.lbox .x:hover{transform:scale(1.1);background:rgba(255,255,255,.2)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes certExpand{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes certMinimize{to{opacity:0;transform:scale(.6)}}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:20px 22px;text-decoration:none;min-height:80px;text-align:left;width:100%;cursor:pointer}
+.lk b{font-size:18px;display:block}
+.lk small{color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.lk .go{color:var(--acc);font-weight:600;white-space:nowrap}
+.lk:hover{border-color:var(--acc)}
+.lk:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lk.off{cursor:default;opacity:.6}
+.lk.off:hover{border-color:var(--line)}
+.talk h2{font-size:clamp(44px,8vw,96px);font-weight:200;letter-spacing:-.045em}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static}.side .empty{display:none}.rail,.stub,.tile::before,.tile::after{display:none}.panel{max-height:none;max-width:none;margin-top:1.25rem}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.kit div:nth-child(3){padding-left:0;border-left:0}.kit div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){.about,.links{grid-template-columns:minmax(0,1fr)}.about .ph{max-width:260px}.shot{height:240px}}
+@media(max-width:600px){.kit{grid-template-columns:minmax(0,1fr)}.kit div,.kit div+div{padding-left:0;border-left:0}.kit div+div{border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv:not(.in){opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="page">
+<header class="hero" id="top">
+  <div>
+    <h1>Harshit Shroff</h1>
+    <p class="tag">Turning messy problems into products people actually use.</p>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap glass floater rv">
+    <div class="about">
+      <div class="ph" id="me"></div>
+      <div>
+        <h2 style="margin-bottom:20px">About Me</h2>
+        <p>I'm a business strategy and product person from Mumbai with a degree in Information Technology. The part of work I enjoy most is the start: working out which problem is worth solving and what the first version should look like.</p>
+        <p>I build a lot of that first version myself with AI, then bring the people around it together. Outside of that, I like untangling problems that have no obvious answer and finding the middle ground everyone can live with.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="reveal" aria-label="From messy pieces to something whole">
+  <p class="half l">From messy pieces</p>
+  <span class="hole" aria-hidden="true"></span>
+  <p class="half r">to something whole.</p>
+</section>
+
+<div class="glass">
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2 class="rv">Work Journey</h2>
+    <div class="split" data-list="work"></div>
+  </div>
+</section>
+
+<section class="band" id="built">
+  <div class="wrap">
+    <h2 class="rv">Things I've Built</h2>
+    <p class="lede rv">Products, prototypes and projects. Tap one to see what it does and open it.</p>
+    <div class="split" data-list="built"></div>
+  </div>
+</section>
+
+<section class="band" id="cases">
+  <div class="wrap">
+    <h2 class="rv">Case Studies</h2>
+    <p class="lede rv">How I took four products from a problem to something real: the thinking, the trade offs and where each one stands.</p>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="toolkit">
+  <div class="wrap rv">
+    <h2>My Toolkit</h2>
+    <p class="lede">What I use to go from a problem to something people can use.</p>
+    <div class="kit" id="kit"></div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap">
+    <h2 class="rv">My Education</h2>
+    <p class="lede rv">Tap to explore.</p>
+    <div class="split" data-list="education"></div>
+  </div>
+</section>
+
+<section class="band" id="leadership">
+  <div class="wrap">
+    <h2 class="rv">Leadership</h2>
+    <p class="lede rv">My years with the Computer Society of India at SFIT.</p>
+    <div class="split" data-list="leadership"></div>
+  </div>
+</section>
+
+<section class="band" id="certs">
+  <div class="wrap">
+    <h2 class="rv">Certifications</h2>
+    <p class="sublab rv">Featured</p>
+    <div class="certs" id="certFeat"></div>
+    <div id="certOtherWrap" hidden>
+      <p class="sublab" style="margin-top:4rem">Other certifications</p>
+      <div class="certs" id="certOther"></div>
+    </div>
+    <button class="textbtn" id="certMore" type="button"></button>
+  </div>
+</section>
+
+<section class="band talk" id="contact">
+  <div class="wrap rv">
+    <h2>Let's Connect</h2>
+    <p class="lede" style="max-width:56ch">Whether it's a role, a project or an idea you want to bounce around, I'd love to hear from you.</p>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  /* ===== Content. Photos: put file names in photos: [] / img once uploaded ===== */
+  const PROFILE = { photo: "img/harshit.png" };
+
+  const DATA = {
+    work: [
+      { mono: "FL", logo: "img/faclon-icon.png", title: "Business Strategy Analyst Intern", org: "Faclon Labs · CEO's Office", when: "Aug 2026 to Nov 2026",
+        rows: [["Company", "Faclon Labs, industrial IoT and AI"], ["Team", "CEO's Office"], ["Period", "Aug 2026 to Nov 2026 · Mumbai"]],
+        story: "I joined the CEO's Office at Faclon Labs as a business strategy analyst. The job started with owning the central P&L application, which meant being the single point of contact for 13 teams and their project managers. It turned into building internal products: I took an onboarding idea from a rough demo to PeopleOS, a platform now used by all 170 employees, and designed an anonymous grievance portal for leadership.",
+        points: ["Owned the central P&L application across 13 teams: defined the data intake process, kept the tracker and chased submissions until the data was decision ready.", "Improved the application from my own analysis of where teams got stuck, cleaning data at source.", "Built PeopleOS end to end as sole owner: live for all 170 employees, onboarding cut from 80 minutes to 10.", "Scoped Integrity Portal unprompted and pitched it to the founders.", "Ran competitor and market analysis across industrial IoT and AI players."],
+        photos: ["img/work-faclon.jpg"] },
+      { mono: "RVD", logo: "img/rvd-logo.png", title: "Business Strategy & Consulting Intern", org: "R.V. Desai Design · MEPF & PMC", when: "Apr 2025 to Feb 2026",
+        rows: [["Company", "R.V. Desai Design, MEPF and PMC consultancy"], ["Period", "Apr 2025 to Feb 2026 · Mumbai"]],
+        story: "My first real stint in project consulting, as assistant consultant and assistant project manager on two residential projects. I ran requirements with clients, turned them into proposals, decks and BOQs, and kept deliverables on track against fixed client dates. Spotting that local systems were slowing delivery, I moved the team to cloud based workflows. I also built the firm's first website.",
+        points: ["Ran client requirements gathering across weekly meetings and site visits, producing the proposals, decks and BOQs that won work.", "Cloud based workflows cut rework and delivery cycles by around 40%, from 7 to 8 days down to 4 to 5.", "Tracked deliverables against fixed client dates, chasing consultants and vendors to prevent slippage.", "Built the firm's first website end to end (rvdesai.in)."],
+        photos: ["img/work-rvd.jpg"] },
+      { mono: "AB", logo: "img/ayurveda-logo.jpg", title: "Business Consultant", org: "Ayurveda and Beyond · Freelance", when: "May 2025 to Sep 2025",
+        rows: [["Client", "Ayurveda and Beyond"], ["Type", "Freelance"], ["Period", "May 2025 to Sep 2025 · Mumbai"]],
+        story: "A freelance engagement helping a new Ayurveda clinic get off the ground. I worked on the practical side of opening, from vendor negotiations to setup requirements, and on the business side: which services to offer, how to price them, and how to stand out from nearby competitors.",
+        points: ["Coordinated vendor negotiations and implementation requirements for the launch.", "Built the market entry strategy, service portfolio, segmentation and pricing from competitor and customer analysis."],
+        photos: ["img/work-ayurveda.jpg"] }
+    ],
+    built: [
+      { status: ["live", "Live · 170 users"], title: "PeopleOS", org: "Employee lifecycle and performance platform", when: "Faclon Labs · 2026",
+        sum: "Onboarding cut from 80 minutes to 10, used by every employee.",
+        rows: [["What it is", "Employee lifecycle and performance platform"], ["Where", "Faclon Labs, live company wide"], ["My role", "Idea, build and rollout"]],
+        story: "PeopleOS started as an agentic onboarding demo linked to Faclon Academy courses. I turned a requirements document into a working product with AI assisted development, added performance evaluation, and rolled it out to the whole company.",
+        points: ["Onboarding cut from 1 hour 20 minutes to 10 minutes.", "Offboarding went from a 2 to 3 day manual sequence to one click that finishes in 5 to 10 minutes.", "Full lifecycle in v1: agentic onboarding, 1:1s, quarterly reviews, training rollout and offboarding, across five roles.", "100% adoption across 170 users in under three months, with no mandate."],
+        link: { href: "https://hrms.faclon.com/login", label: "Open live app (Faclon login)" }, photos: ["img/proj-peopleos.jpg"] },
+      { status: ["rev", "Pitched to leadership"], title: "Integrity Portal", org: "Anonymous grievance and whistleblower system", when: "Faclon Labs · 2026",
+        sum: "Keeps reporters anonymous without opening the door to spam.",
+        rows: [["What it is", "Anonymous grievance and whistleblower portal"], ["Status", "Prototype, pitched to leadership"]],
+        story: "Employees need a safe way to raise problems, but full anonymity invites spam and false complaints. I designed a portal where each employee gets a monthly blind signature token, so the system can confirm a report comes from a real employee without ever knowing which one.",
+        points: ["Roles for Employee, HR, CEO and Co Founder.", "Complaints about the CEO route to the Co Founder.", "Blind signature tokens for anonymity with spam control."],
+        link: { href: "https://claude.ai/artifact/9nMemK8eZ2BP3SpvbVFcno", label: "Open prototype" }, photos: ["img/proj-integrity-portal.jpg"] },
+      { status: ["rev", "Under leadership review"], title: "RVD Central", org: "Operations platform for R.V. Desai Design", when: "Independent build · Nov 2026",
+        sum: "One place for P&L tracking, BOQs and proposals.",
+        rows: [["What it is", "Centralised operations platform"], ["For", "R.V. Desai Design, MEPF and PMC consultancy"], ["Status", "Under leadership review"]],
+        story: "Having run client requirements, costings and BOQs at R.V. Desai myself, I knew how much of the firm's delivery lived in spreadsheets and documents. RVD Central brings P&L tracking, bill of quantities generation and proposal generation into one platform. I scoped it from that first hand knowledge and am building it solo with AI assisted development.",
+        points: ["P&L tracking for every project in one place.", "Bill of quantities generation.", "Proposal generation.", "Replaces a spreadsheet and document based process."],
+        link: null, photos: [] },
+      { status: ["live", "On GitHub"], title: "Spec Agent", org: "Multi agent PRD generator", when: "2026",
+        sum: "Turns messy notes into a clear PRD and Jira stories.",
+        rows: [["What it is", "Agentic PRD generator"], ["Runs on", "Local model (qwen2.5:14b via Ollama), Windows desktop app"]],
+        story: "Writing a good PRD takes hours of structured thinking. With Spec Agent you paste whatever you have, like call notes, an email or a feature request. It asks you a few questions, writes the PRD, reviews and improves its own draft, and turns it into user stories, all on a local model.",
+        points: ["Four steps: paste notes, answer questions, review, export.", "Agents draft, check and improve the PRD.", "Exports the PRD and Jira ready user stories.", "Runs fully offline on a local model."],
+        link: { href: "https://github.com/HARSHITSHR/Spec-Agent-by-Harshit-SHroff---An-Agentic-PRD-Generator", label: "View on GitHub" }, photos: ["img/proj-spec-agent.jpg"] },
+      { status: ["bld", "Building"], title: "Review Intelligence Engine", org: "App review analysis", when: "2026",
+        sum: "Turns app store reviews into product teardowns.",
+        rows: [["What it is", "App review analysis and product teardowns"]],
+        story: "Thousands of app reviews hold real product insight, but nobody reads them all. This engine groups reviews into themes and pain points and turns them into teardowns a product manager can act on.",
+        points: ["Clusters reviews into themes and pain points.", "Produces product teardowns from real user voice."],
+        link: null, photos: [] },
+      { status: ["live", "Live"], title: "R.V. Desai Design website", org: "Company website", when: "R.V. Desai Design · 2025",
+        sum: "A website I pitched, built and owned for the firm's brand.",
+        rows: [["What it is", "Company website"], ["My role", "Pitched, built and owned it"]],
+        story: "The firm had no web presence. I pitched a website as a way to build brand recognition with clients, then built it and looked after it.",
+        points: ["My own idea, pitched to the founder.", "Built and owned end to end."],
+        link: { href: "https://www.rvdesai.in/", label: "Visit rvdesai.in" }, photos: ["img/proj-rvd-website.jpg"] },
+      { status: ["grade", "A+ grade"], title: "QuickShop Local", org: "Hyperlocal commerce platform", when: "Academic project · Apr 2025",
+        sum: "Inventory, GIS mapping and delivery for local shops.",
+        rows: [["What it is", "Hyperlocal commerce platform prototype"], ["Result", "A+ grade"]],
+        story: "A final year project shaped by a survey of more than 100 people about how they buy from neighbourhood shops. I led the prototype that brought inventory management, GIS mapping and delivery optimisation together.",
+        points: ["100+ participant survey to find pain points.", "Inventory, mapping and delivery in one prototype."],
+        link: null, photos: [] },
+      { status: ["grade", "A+ grade"], title: "FoodWala", org: "Vendor digitisation and food delivery website", when: "Academic project · Mar 2024",
+        sum: "A low cost way for small food vendors to sell online.",
+        rows: [["What it is", "Vendor digitisation and delivery website"], ["Result", "A+ grade"]],
+        story: "Small food vendors lose out on delivery orders because going digital feels expensive. FoodWala is a digital operating model and prototype, backed by market and user flow research, that shows how they can start cheaply.",
+        points: ["Market and user flow research.", "Low cost digitisation strategy and working prototype."],
+        link: null, photos: [] }
+    ],
+    education: [
+      { mono: "SFIT", logo: "img/sfit-logo.jpg", title: "Bachelor of Engineering", org: "St. Francis Institute of Technology", when: "2021 to 2025",
+        rows: [["Institution", "St. Francis Institute of Technology, University of Mumbai"], ["Specialisation", "Information Technology"], ["Period", "2021 to 2025"]],
+        story: "Four years of Information Technology at SFIT, where I spent as much time running the Computer Society chapter as I did in the lab. My two big academic projects, QuickShop Local and FoodWala, both earned A+ grades and were my first taste of building products around real user research.",
+        points: ["QuickShop Local, hyperlocal commerce platform (A+).", "FoodWala, vendor digitisation website (A+).", "Chairperson and earlier PR Head of CSI SFIT."],
+        photos: ["img/edu-sfit.jpg"] }
+    ],
+    leadership: [
+      { mono: "CSI", logo: "img/csi-logo.png", title: "Chairperson", org: "Computer Society of India, SFIT", when: "Jun 2023 to May 2024",
+        rows: [["Organisation", "Computer Society of India, SFIT chapter"], ["Period", "Jun 2023 to May 2024"]],
+        story: "As Chairperson I led a team of more than 35 people and delivered four large events for over 500 participants. Participation went up by half that year, and I negotiated sponsorships that covered most of our costs.",
+        points: ["35+ member team, 4+ events, 500+ participants.", "Participation up 50%.", "INR 40,000 in sponsorships, covering 70% of event costs."],
+        photos: ["img/csi-chair-team.jpg", "img/csi-chairperson.jpg"] },
+      { mono: "CSI", logo: "img/csi-logo.png", title: "Public Relations Head", org: "Computer Society of India, SFIT", when: "Jun 2022 to May 2023",
+        rows: [["Organisation", "Computer Society of India, SFIT chapter"], ["Period", "Jun 2022 to May 2023"]],
+        story: "My first leadership role. I ran a nine member marketing team and focused our campaigns on the students most likely to show up, which grew both reach and turnout.",
+        points: ["Led a 9 member marketing team.", "Event outreach up 40%, turnout up 35%."],
+        photos: ["img/csi-pr-team.jpg", "img/csi-pr-head.jpg"] }
+    ]
+  };
+
+  const KIT = [
+    ["Product", ["Problem discovery", "PRDs and requirements", "User research and surveys", "Competitive analysis", "Pricing strategy"]],
+    ["Delivery", ["Stakeholder management", "Project planning", "P&L tracking", "Vendor coordination", "Company wide rollouts"]],
+    ["Building", ["AI assisted development", "Rapid prototyping", "Agentic workflows", "Local LLMs (Ollama)"]],
+    ["Tools", ["JIRA, ClickUp, Asana, Trello", "Zoho", "Power BI, SQL, Excel", "PowerPoint", "Google Workspace"]]
+  ];
+
+  const CERTS = [
+    { featured: true, title: "Foundations of Project Management", iss: "Google · Coursera · Jul 2024", img: "img/cert-google-pm-foundations.jpg",
+      verify: "https://coursera.org/verify/FTK7SVTAJTTH", vlabel: "Verify on Coursera",
+      desc: "The first course in Google's project management program: what project managers actually do, the project life cycle, Waterfall and Agile approaches, and how company structure and culture shape a project.",
+      tags: ["Project life cycle", "Agile", "Waterfall", "Org culture"] },
+    { featured: true, title: "Operations Management (OM101.1x)", iss: "IIM Bangalore · edX · Feb 2026", img: "img/cert-iimb-om101.jpg",
+      verify: "https://courses.edx.org/certificates/baf140041bb54a27902425bf42641585", vlabel: "Verify on edX",
+      desc: "How organisations design and run the processes that deliver their products and services, from process flow and capacity to inventory and quality.",
+      tags: ["Process analysis", "Capacity", "Inventory", "Quality"] },
+    { featured: false, title: "Project Initiation: Starting a Successful Project", iss: "Google · Coursera · Sep 2024", img: "img/cert-google-pm-initiation.jpg",
+      verify: "https://coursera.org/verify/1XJLF9XXDZQZ", vlabel: "Verify on Coursera",
+      desc: "Getting a project off to the right start: setting goals, scope and success criteria, mapping stakeholders, and writing the project charter.",
+      tags: ["Scope", "Stakeholders", "Success criteria", "Project charter"] },
+    { featured: false, title: "Project Planning: Putting It All Together", iss: "Google · Coursera · Nov 2024", img: "img/cert-google-pm-planning.jpg",
+      verify: "https://coursera.org/verify/MVR67RPVMFG6", vlabel: "Verify on Coursera",
+      desc: "Turning a project into a plan: schedules and milestones, budgets, procurement, risk management and a communication plan.",
+      tags: ["Scheduling", "Budgeting", "Risk", "Communication"] },
+    { featured: false, title: "Business Foundations (BUS1x)", iss: "University of British Columbia · edX · Feb 2026", img: "img/cert-ubc-bus1x.jpg",
+      verify: "https://courses.edx.org/certificates/4117949bdc114c5e958b98f4c4983b94", vlabel: "Verify on edX",
+      desc: "An introduction to how businesses work, across strategy, marketing, operations and finance, from UBC's Sauder School of Business.",
+      tags: ["Strategy", "Marketing", "Operations", "Finance"] },
+    { featured: false, title: "Consulting Foundations", iss: "LinkedIn Learning · Apr 2025", img: "img/cert-linkedin-consulting.jpg", pos: "50% 25%",
+      verify: "https://www.linkedin.com/learning/certificates/526fd0bcac1dec696eefac10243f129fde225e7c39aa6f5b0ece60bdcead0b67", vlabel: "Verify on LinkedIn",
+      desc: "The basics of consulting: understanding a client's problem, structuring it, and presenting recommendations that get acted on. PMI approved course worth 1.5 PDUs.",
+      tags: ["Consulting", "Problem solving", "PMI PDUs"] }
+  ];
+
+  const LINKS = [
+    { label: "Email", sub: "shr.harshit29@gmail.com", copy: "shr.harshit29@gmail.com" },
+    { label: "Resume", sub: "View my resume", href: "resume.html" },
+    { label: "LinkedIn", sub: "Professional background", href: "" },
+    { label: "GitHub", sub: "github.com/HARSHITSHR", href: "https://github.com/HARSHITSHR" }
+  ];
+
+  /* ===== Helpers ===== */
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+  const slot = (src, label) => src ? `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">` : `<div>${cam}Photo</div>`;
+  const narrow = () => window.innerWidth <= 900;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("me").innerHTML = slot(PROFILE.photo, "Harshit Shroff");
+  if (PROFILE.photo) document.getElementById("me").classList.add("cut");
+
+  /* ===== Story sections: list left, sticky panel right ===== */
+  for (const box of document.querySelectorAll("[data-list]")) {
+    const key = box.dataset.list, items = DATA[key];
+    box.innerHTML = `<div class="list"><div class="rail"></div><div class="stub"></div>${items.map((d, i) => {
+      const head = d.status
+        ? `<span class="pill ${d.status[0]}"><span class="dot"></span>${esc(d.status[1])}</span>`
+        : (d.logo ? `<div class="mono logo"><img src="${esc(d.logo)}" alt="${esc(d.org)} logo"></div>` : `<div class="mono">${esc(d.mono)}</div>`);
+      return `<button class="tile rv" type="button" data-i="${i}" aria-expanded="false"><div class="top">${head}</div><h3>${esc(d.title)}</h3><div class="org">${esc(d.org)}</div><div class="when">${esc(d.when)}</div>${d.sum ? `<p class="sum">${esc(d.sum)}</p>` : ""}<span class="more">${key === "built" ? "Open project →" : "Explore story →"}</span></button>`;
+    }).join("")}</div><div class="side"><div class="empty">Pick a card to see the full story here.</div></div>`;
+
+    const side = box.querySelector(".side"), list = box.querySelector(".list");
+    const rail = list.querySelector(".rail"), stub = list.querySelector(".stub");
+    const head = box.closest(".wrap").querySelector("h2");
+    const BRANCH = 46;
+    const layoutRail = () => {
+      const tiles = list.querySelectorAll(".tile");
+      if (!tiles.length || !head) return;
+      const top = head.offsetTop + head.offsetHeight / 2 - list.offsetTop;
+      const last = tiles[tiles.length - 1].offsetTop + BRANCH;
+      rail.style.top = top + "px"; rail.style.height = Math.max(0, last - top) + "px";
+      stub.style.top = top + "px";
+    };
+    layoutRail();
+    if ("ResizeObserver" in window) { const railRo = new ResizeObserver(layoutRail); railRo.observe(list); railRo.observe(head); railRo.observe(box.closest(".wrap")); }
+    window.addEventListener("load", layoutRail);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutRail);
+    let active = -1;
+    const shut = () => {
+      active = -1;
+      box.querySelectorAll(".tile").forEach(t => { t.classList.remove("on"); t.setAttribute("aria-expanded", "false"); });
+      const p = box.querySelector(".panel"); if (p) p.remove();
+      side.innerHTML = `<div class="empty">Pick a card to see the full story here.</div>`;
+    };
+    const show = (i, tile) => {
+      const d = items[i];
+      if (active === i) { shut(); return; }
+      active = i;
+      box.querySelectorAll(".tile").forEach(t => { const on = t === tile; t.classList.toggle("on", on); t.setAttribute("aria-expanded", on); });
+      const shots = d.photos.length ? d.photos : [""];
+      const many = d.photos.length > 1;
+      const link = key === "built"
+        ? (d.link ? `<a class="cta" href="${esc(d.link.href)}" target="_blank" rel="noopener">${esc(d.link.label || "Open project")} ↗</a>` : `<span class="cta off">Link coming soon</span>`)
+        : "";
+      const html = `<div class="gwrap"><div class="gal">${shots.map((p, n) => `<div class="shot ph">${slot(p, d.title + " photo " + (n + 1))}</div>`).join("")}</div>${many ? `<button class="gbtn l" type="button" data-g="-1" aria-label="Previous photo">←</button><button class="gbtn r" type="button" data-g="1" aria-label="Next photo">→</button>` : ""}</div>
+        <div class="pb"><div class="ph1"><h3>${esc(d.title)}</h3><button class="cls" type="button" aria-label="Close">×</button></div>
+        <div class="rows">${d.rows.map(r => `<div><span>${esc(r[0])}</span><p>${esc(r[1])}</p></div>`).join("")}</div>
+        <p class="story">${esc(d.story)}</p><ul>${d.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${link}</div>`;
+      const old = box.querySelector(".panel"); if (old) old.remove();
+      const panel = document.createElement("div");
+      panel.className = "panel anim";
+      panel.innerHTML = html;
+      if (narrow()) { tile.after(panel); } else { side.innerHTML = ""; side.appendChild(panel); }
+      panel.querySelector(".cls").addEventListener("click", () => { shut(); tile.focus(); });
+      panel.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
+        const g = panel.querySelector(".gal"); g.scrollBy({ left: +b.dataset.g * g.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      }));
+      if (narrow()) setTimeout(() => panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }), 60);
+    };
+    list.addEventListener("click", e => {
+      const t = e.target.closest(".tile"); if (!t) return;
+      show(+t.dataset.i, t);
+    });
+    box.addEventListener("keydown", e => { if (e.key === "Escape" && active > -1) shut(); });
+    let wasNarrow = narrow();
+    window.addEventListener("resize", () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); shut(); } });
+  }
+
+
+  /* ===== Case studies ===== */
+  const CASES = [
+    { key: "peopleos", title: "PeopleOS", tag: "Case study · Faclon Labs", img: "img/proj-peopleos.jpg",
+      q: "Taking HR from manual checklists to one platform every employee uses.",
+      stats: [["80 to 10 min", "onboarding time"], ["170", "users, 100% adoption"]],
+      lead: "Onboarding a new hire at Faclon Labs took 1 hour 20 minutes of manual steps, and offboarding was a 2 to 3 day sequence of manual processes. I built PeopleOS to run the whole employee lifecycle in one place, and owned it from the first conversation to company wide rollout.",
+      meta: [["My role", "Sole owner: scoping, requirements, build, launch"], ["Users", "Five roles, from HR and leaders to every employee"], ["Status", "Live, 170 users"], ["Built with", "AI assisted development"]],
+      sections: [
+        ["The problem", "p", "Every new hire and every exit meant HR working through long manual sequences by hand. Onboarding alone took 1 hour 20 minutes per person, and offboarding stretched over 2 to 3 days."],
+        ["What I did", "ul", ["<b>Scoped it with the people who feel the pain:</b> worked with HR and team leads to map the lifecycle.", "<b>Wrote it down before building:</b> requirements and acceptance criteria for each workflow.", "<b>Built it myself</b> with AI assisted development, starting from an agentic onboarding demo linked to Faclon Academy courses.", "<b>Tested with real users:</b> ran dry runs as user acceptance testing and fixed the paths where people stalled."]],
+        ["Key decisions", "ul", ["<b>Ship the full lifecycle in v1:</b> agentic onboarding, 1:1s, quarterly reviews, training rollout and offboarding.", "<b>Role based access across five roles,</b> so HR, leaders, managers and employees each see what they need.", "<b>Earn adoption, don't mandate it:</b> the dry runs were about removing friction so people chose to use it."]]
+      ],
+      outcome: [["1 h 20 min to 10 min", "new hire onboarding"], ["2 to 3 days to 5 to 10 min", "offboarding, now one click"], ["100%", "adoption across 170 users in under three months"]],
+      link: { href: "https://hrms.faclon.com/login", label: "Open live app (Faclon login)" } },
+    { key: "integrity", title: "Integrity Portal", tag: "Case study · Faclon Labs", img: "img/proj-integrity-portal.jpg",
+      q: "Anonymous reporting that stays anonymous, without inviting spam.",
+      stats: [["3", "tokens per employee each month"], ["4", "roles with separate views"]],
+      lead: "Employees need a safe way to raise concerns, including concerns about leadership. The hard part is trust: full anonymity invites spam and false complaints, while a normal login makes reporters traceable. I spotted the gap unprompted, designed a way around that trade off and pitched it to the founders.",
+      meta: [["My role", "Identified, scoped, designed and prototyped"], ["Users", "Employees, HR, CEO, Co Founder"], ["Status", "Pitched to CEO and Co Founder"], ["Timeline", "Oct 2026"]],
+      sections: [
+        ["The problem", "p", "A reporting channel only works if people trust it. If the system knows who filed a complaint, people stay quiet. If it knows nothing, anyone can flood it. I needed to prove a complaint came from a real employee without recording which one."],
+        ["How it works", "ul", ["<b>Blind signature tokens:</b> every employee receives 3 blind signed tokens on the 1st of each month. A complaint is filed with a token instead of a login, so the server can confirm it came from a real employee but not which one.", "<b>Spam control built in:</b> a limited number of tokens per month keeps volume honest.", "<b>Separate views per role:</b> employees file and track complaints; HR sees complaint text and team only; the CEO sees aggregated trends with no identity; the Co Founder handles escalations about the CEO."]],
+        ["Key decisions", "ul", ["<b>Complaints about the CEO route to the Co Founder,</b> so no one reviews a complaint about themselves.", "<b>Small teams are protected:</b> teams under 5 people show as department only, so a team name can't give a reporter away.", "<b>Every view is logged</b> in an access log that can be audited outside HR."]]
+      ],
+      outcome: [["Prototype", "built and working, across all four roles"], ["Pitched", "to the CEO and Co Founder"], ["Next", "awaiting leadership approval"]],
+      link: { href: "https://claude.ai/artifact/9nMemK8eZ2BP3SpvbVFcno", label: "Open prototype" } },
+    { key: "spec", title: "Spec Agent", tag: "Case study · Independent build", img: "img/proj-spec-agent.jpg",
+      q: "Turning messy notes into a clear PRD and Jira stories, on your own machine.",
+      stats: [["4", "steps from notes to stories"], ["100%", "local, runs offline"]],
+      lead: "Turning call notes, emails and feature requests into a clear PRD takes hours of structured thinking. Spec Agent does the first pass for you: it asks the questions a good PM would ask, writes the PRD, reviews its own draft and turns it into user stories.",
+      meta: [["My role", "Solo builder"], ["Model", "Qwen 2.5 14B via Ollama"], ["Platform", "Windows desktop app"], ["Status", "Open source on GitHub"]],
+      sections: [
+        ["The problem", "p", "The input to a PRD is rarely tidy: a few call notes, an email thread, a request someone dropped in chat. Getting from that to a structured document with clear requirements and stories is slow, repetitive work."],
+        ["How it works", "ul", ["<b>Paste:</b> drop in your raw notes, as many as you have, each labelled with where it came from.", "<b>Answer:</b> the agents ask a few quick questions to fill the gaps.", "<b>Review:</b> drafts are checked and improved before you see the result.", "<b>Export:</b> a PRD and Jira ready user stories."]],
+        ["Key decisions", "ul", ["<b>Ask before writing:</b> clarifying questions come first, so the PRD isn't built on guesses.", "<b>A built in review step:</b> the agents critique and improve their own draft.", "<b>Fully local:</b> runs offline on a local model, so notes never leave your machine.", "<b>Packaged as a desktop app,</b> so using it doesn't need a terminal."]]
+      ],
+      outcome: [["Working", "end to end, from notes to PRD and stories"], ["Open source", "code on GitHub"]],
+      link: { href: "https://github.com/HARSHITSHR/Spec-Agent-by-Harshit-SHroff---An-Agentic-PRD-Generator", label: "View on GitHub" } },
+    { key: "rvdcentral", title: "RVD Central", tag: "Case study · R.V. Desai Design", img: "", brand: "img/rvd-logo.png",
+      q: "Bringing a consultancy's P&L, BOQs and proposals into one platform.",
+      stats: [["3", "core workflows in one place"], ["Solo", "scoped and built"]],
+      lead: "At R.V. Desai Design, P&L tracking, bills of quantities and proposals ran on spreadsheets and documents. Having done that work there myself, I scoped a single operations platform for the firm and am building it with AI assisted development.",
+      meta: [["My role", "Solo builder"], ["For", "R.V. Desai Design, MEPF and PMC"], ["Status", "Under leadership review"], ["Timeline", "Nov 2026 to present"]],
+      sections: [
+        ["The problem", "p", "Running projects meant keeping P&L, BOQs and proposals across separate spreadsheets and documents, with the same information entered more than once."],
+        ["Why I could scope it", "p", "I had run client requirements, costings and BOQs at the firm during my internship, so I knew the delivery workflow first hand: where the numbers come from and where the time goes."],
+        ["What it does", "ul", ["<b>P&L tracking</b> for every project in one place.", "<b>Bill of quantities generation.</b>", "<b>Proposal generation.</b>"]]
+      ],
+      outcome: [["In review", "with the firm's leadership"]],
+      link: null }
+  ];
+  const cg = document.getElementById("cgrid");
+  cg.innerHTML = CASES.map((c, i) => `<button class="case rv" type="button" data-cs="${i}"><div class="cimgw">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)} screenshot" loading="lazy">` : `<div class="cbrand"><img src="${esc(c.brand)}" alt="${esc(c.title)} logo"></div>`}</div><div class="cbody"><div class="ck">${esc(c.tag)}</div><h3>${esc(c.title)}</h3><p class="cq">${esc(c.q)}</p><div class="cstats">${c.stats.map(st => `<div><b>${esc(st[0])}</b><span>${esc(st[1])}</span></div>`).join("")}</div><span class="more">Read case study →</span></div></button>`).join("");
+
+  /* section bodies hold my own fixed markup (bold labels), so they are inserted as written */
+  const openCase = i => {
+    const c = CASES[i], prev = document.activeElement;
+    const veil = document.createElement("div"); veil.className = "csveil";
+    const sh = document.createElement("div"); sh.className = "cssheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", c.title + " case study");
+    const body = c.sections.map(([h, kind, v]) => `<h4>${esc(h)}</h4>` + (kind === "p" ? `<p class="t">${esc(v)}</p>` : `<ul>${v.map(x => `<li>${x}</li>`).join("")}</ul>`)).join("");
+    sh.innerHTML = `<div class="xw"><button class="x" type="button" aria-label="Close case study">×</button></div>` +
+      (c.img ? `<div class="cshero"><img src="${esc(c.img)}" alt="${esc(c.title)} screenshot"></div>` : `<div class="cshero"><div class="cbrand"><img src="${esc(c.brand)}" alt="${esc(c.title)} logo"></div></div>`) +
+      `<div class="csb"><div class="ck">${esc(c.tag)}</div><h3>${esc(c.title)}</h3><p class="lead">${esc(c.lead)}</p>` +
+      `<div class="csmeta">${c.meta.map(m => `<div><span>${esc(m[0])}</span><p>${esc(m[1])}</p></div>`).join("")}</div>` + body +
+      `<h4>${c.key === "rvdcentral" || c.key === "integrity" ? "Where it stands" : "Results"}</h4><div class="csout">${c.outcome.map(o => `<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join("")}</div>` +
+      (c.link ? `<a class="cta" href="${esc(c.link.href)}" target="_blank" rel="noopener">${esc(c.link.label)} ↗</a>` : "") + `</div>`;
+    document.body.append(veil, sh); document.body.classList.add("lock");
+    const close = () => {
+      veil.classList.add("out"); sh.classList.add("out");
+      document.removeEventListener("keydown", onKey);
+      setTimeout(() => { veil.remove(); sh.remove(); document.body.classList.remove("lock"); if (prev) prev.focus(); }, reduce ? 0 : 280);
+    };
+    const onKey = e => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    veil.addEventListener("click", close);
+    sh.querySelector(".x").addEventListener("click", close);
+    sh.querySelector(".x").focus();
+  };
+  cg.addEventListener("click", e => { const b = e.target.closest("[data-cs]"); if (b) openCase(+b.dataset.cs); });
+
+  /* ===== Toolkit ===== */
+  document.getElementById("kit").innerHTML = KIT.map(([h, items]) =>
+    `<div><h3>${esc(h)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+
+  /* ===== Certifications ===== */
+  const certCard = (c, i) => `<article class="cert"><button class="cimg" type="button" data-c="${i}" aria-label="View ${esc(c.title)} certificate"><div class="ph"${c.pos ? ` style="--pos:${esc(c.pos)}"` : ""}>${slot(c.img, c.title + " certificate")}</div></button><div class="cb"><h3>${esc(c.title)}</h3><div class="iss">${esc(c.iss)}</div><p>${esc(c.desc)}</p><div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>${c.verify ? `<a class="vfy" href="${esc(c.verify)}" target="_blank" rel="noopener">${esc(c.vlabel || "Verify")} ↗</a>` : ""}</div></article>`;
+  const feat = CERTS.map((c, i) => [c, i]).filter(([c]) => c.featured), other = CERTS.map((c, i) => [c, i]).filter(([c]) => !c.featured);
+  document.getElementById("certFeat").innerHTML = feat.map(([c, i]) => certCard(c, i)).join("");
+  document.getElementById("certOther").innerHTML = other.map(([c, i]) => certCard(c, i)).join("");
+  const more = document.getElementById("certMore"), otherWrap = document.getElementById("certOtherWrap");
+  const setMore = () => { more.textContent = otherWrap.hidden ? `View more (${other.length})` : "Show less"; };
+  more.addEventListener("click", () => { otherWrap.hidden = !otherWrap.hidden; setMore(); });
+  if (!other.length) more.hidden = true; else setMore();
+
+  let lastFocus = null;
+  const openCert = i => {
+    const c = CERTS[i];
+    lastFocus = document.activeElement;
+    const lb = document.createElement("div");
+    lb.className = "lbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", c.title + " certificate");
+    lb.innerHTML = `<div class="card"><button class="x" type="button" aria-label="Close certificate">✕</button><div class="ph">${slot(c.img, c.title + " certificate")}</div></div>`;
+    document.body.appendChild(lb); document.body.classList.add("lock");
+    const close = () => {
+      lb.classList.add("out");
+      setTimeout(() => { lb.remove(); document.body.classList.remove("lock"); if (lastFocus) lastFocus.focus(); }, reduce ? 0 : 300);
+      document.removeEventListener("keydown", onKey);
+    };
+    const onKey = e => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    lb.addEventListener("click", e => { if (!e.target.closest(".card") || e.target.closest(".x")) close(); });
+    lb.querySelector(".x").focus();
+  };
+  document.getElementById("certs").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) openCert(+b.dataset.c); });
+
+  /* ===== Links ===== */
+  document.getElementById("links").innerHTML = LINKS.map((l, i) => {
+    if (l.copy) return `<button class="lk" type="button" data-copy="${i}"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go" id="copyMsg">Copy</span></button>`;
+    if (!l.href) return `<div class="lk off"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Link to add</span></div>`;
+    return `<a class="lk" href="${esc(l.href)}" target="_blank" rel="noopener"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Open ↗</span></a>`;
+  }).join("");
+  const copyBtn = document.querySelector("[data-copy]");
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
+    const m = document.getElementById("copyMsg");
+    try { await navigator.clipboard.writeText(LINKS[copyBtn.dataset.copy].copy); m.textContent = "Copied"; }
+    catch (e) { m.textContent = "Select to copy"; }
+    setTimeout(() => { m.textContent = "Copy"; }, 2000);
+  });
+
+  /* ===== Cube line: scrubbed by scroll position, smoothed every frame ===== */
+  const revealEl = document.getElementById("reveal");
+  const halfL = revealEl.querySelector(".half.l"), halfR = revealEl.querySelector(".half.r");
+  const narrowMq = window.matchMedia("(max-width:700px)");
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  let shown = 0;
+  const lineFrame = () => {
+    const r = revealEl.getBoundingClientRect(), vh = window.innerHeight;
+    const d = Math.abs(r.top + r.height / 2 - vh / 2) / vh;
+    const want = clamp01(1 - (d - 0.08) / 0.32);
+    shown += (want - shown) * (reduce ? 1 : 0.14);
+    if (Math.abs(want - shown) < 0.001) shown = want;
+    const oL = clamp01(shown / 0.8), oR = clamp01((shown - 0.2) / 0.8);
+    const k = narrowMq.matches;
+    halfL.style.opacity = oL; halfR.style.opacity = oR;
+    halfL.style.transform = k ? `translateY(${(1 - oL) * 16}px)` : `translateX(${-(1 - oL) * 36}px)`;
+    halfR.style.transform = k ? `translateY(${(1 - oR) * 16}px)` : `translateX(${(1 - oR) * 36}px)`;
+    requestAnimationFrame(lineFrame);
+  };
+  requestAnimationFrame(lineFrame);
+
+  /* ===== Reveal on scroll ===== */
+  const rvs = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    rvs.forEach(el => io.observe(el));
+  } else rvs.forEach(el => el.classList.add("in"));
+
+  /* ===== 3D: 27 brushed metal blocks that assemble into a cube ===== */
+  const canvas = document.getElementById("bg");
+  if (window.THREE) {
+    const T = window.THREE;
+    let renderer = null;
+    try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new T.Scene();
+      const camera = new T.PerspectiveCamera(45, 1, 0.1, 100);
+      scene.add(new T.HemisphereLight(0xffffff, 0x222226, 0.55));
+      const key = new T.DirectionalLight(0xffffff, 1.25); key.position.set(5, 6, 6); scene.add(key);
+      const rim = new T.DirectionalLight(0xdfe6ff, 0.55); rim.position.set(-6, -3, -5); scene.add(rim);
+      const warm = new T.PointLight(0x4f6bed, 1.2, 20); warm.position.set(-3, -2.5, 4); scene.add(warm);
+
+      let seed = 7;
+      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+      /* Brushed metal texture drawn on a canvas: fine streaks, speckle and a few scratches */
+      const tc = document.createElement("canvas"); tc.width = tc.height = 512;
+      const g = tc.getContext("2d");
+      g.fillStyle = "#c8c8c8"; g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 2600; i++) {
+        const y = rnd() * 512, x = rnd() * 512, len = 30 + rnd() * 260;
+        g.strokeStyle = rnd() > 0.5 ? `rgba(255,255,255,${0.05 + rnd() * 0.18})` : `rgba(40,40,40,${0.05 + rnd() * 0.2})`;
+        g.lineWidth = rnd() > 0.85 ? 2 : 1;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (rnd() - 0.5) * 2); g.stroke();
+      }
+      for (let i = 0; i < 40; i++) {
+        const x = rnd() * 512, y = rnd() * 512, a = rnd() * Math.PI, l = 20 + rnd() * 90;
+        g.strokeStyle = `rgba(255,255,255,${0.15 + rnd() * 0.25})`; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+      }
+      const img = g.getImageData(0, 0, 512, 512), px = img.data;
+      for (let i = 0; i < px.length; i += 4) { const n = (rnd() - 0.5) * 34; px[i] += n; px[i + 1] += n; px[i + 2] += n; }
+      g.putImageData(img, 0, 0);
+      const tex = new T.CanvasTexture(tc);
+      tex.wrapS = tex.wrapT = T.RepeatWrapping;
+
+      const steel = new T.MeshStandardMaterial({ color: 0xbfc3ca, map: tex, roughnessMap: tex, bumpMap: tex, bumpScale: 0.025, metalness: 0.85, roughness: 0.62 });
+      const coral = new T.MeshStandardMaterial({ color: 0x4f6bed, map: tex, roughnessMap: tex, bumpMap: tex, bumpScale: 0.025, metalness: 0.6, roughness: 0.6, emissive: 0x0c1440, emissiveIntensity: 0.5 });
+      const size = 0.62, step = size + 0.07;
+      const geo = new T.BoxGeometry(size, size, size);
+      const group = new T.Group(); scene.add(group);
+      const blocks = [], accent = new Set([2, 8, 20, 22, 26]);
+      let n = 0;
+      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+        const m = new T.Mesh(geo, accent.has(n) ? coral : steel);
+        const ang = rnd() * Math.PI * 2, rad = 3.4 + rnd() * 2.6;
+        const home = new T.Vector3(x * step, y * step, z * step);
+        const away = new T.Vector3(Math.cos(ang) * rad * 1.5, Math.sin(ang) * rad * 0.85, (rnd() - 0.5) * 4);
+        m.position.copy(away); group.add(m);
+        blocks.push({ m, home, away, spin: new T.Euler(rnd() * 6, rnd() * 6, rnd() * 6), phase: rnd() * 6 });
+        n++;
+      }
+      let phone = false;
+      const resize = () => {
+        const w = window.innerWidth, h = window.innerHeight;
+        phone = w < 700;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.position.set(0, 0, phone ? 13 : 10); camera.updateProjectionMatrix();
+      };
+      window.addEventListener("resize", resize); resize();
+      let target = 0, cur = 0;
+      const rev = document.getElementById("reveal");
+      const onScroll = () => {
+        const end = rev ? rev.offsetTop + rev.offsetHeight / 2 - window.innerHeight / 2 : window.innerHeight * 1.1;
+        target = Math.max(0, Math.min(window.scrollY / Math.max(end, 1), 1));
+      };
+      window.addEventListener("resize", onScroll);
+      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      if (reduce) cur = target;
+      const ease = t => 1 - (1 - t) ** 3;
+      const tmp = new T.Vector3();
+      const frame = now => {
+        const t = now * 0.001;
+        cur += (target - cur) * (reduce ? 1 : 0.06);
+        const p = ease(cur);
+        for (const b of blocks) {
+          tmp.lerpVectors(b.away, b.home, p);
+          if (!reduce) tmp.y += Math.sin(t * 0.8 + b.phase) * 0.18 * (1 - p);
+          b.m.position.copy(tmp);
+          b.m.rotation.set(b.spin.x * (1 - p), b.spin.y * (1 - p), b.spin.z * (1 - p));
+        }
+        group.rotation.y = (reduce ? 0 : t * 0.12) + p * Math.PI * 0.75;
+        group.rotation.x = 0.35 * p + (reduce ? 0 : Math.sin(t * 0.4) * 0.04);
+        group.position.y = 0;
+        group.scale.setScalar(phone ? 0.85 : 1);
+        renderer.render(scene, camera);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+  }
+}
+</script>
+</body>
+</html>
