@@ -205,6 +205,53 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
 .talk h2{font-size:clamp(44px,8vw,96px);font-weight:200;letter-spacing:-.045em}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Things I've Built: the background cube, taken apart as an exploded view */
+#bg{transition:opacity .9s ease}
+body.xon #bg{opacity:0}
+.xpin .lede{margin-bottom:6px}
+.xv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:repeat(4,auto);column-gap:clamp(12px,2vw,32px);align-content:center}
+.xstage{grid-column:2;grid-row:1/5;position:relative;height:min(62vh,620px);min-height:380px}
+.xstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.xfig,.xcue{position:absolute;font:500 11px/1.4 "Inter Tight",Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .6s ease}
+.xfig{left:0;top:4px;opacity:0}
+.xfig b{color:var(--acc);font-weight:600}
+.xv.on .xfig{opacity:.9}
+.xcue{left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap}
+.xcue::after{content:"";display:block;width:1px;height:28px;margin:10px auto 0;background:linear-gradient(var(--mute),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.xv.on .xcue,.xv:not(.pin) .xcue{opacity:0}
+.xlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.xlines .ld{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1;transition:stroke .3s}
+.xlines .dt{fill:#0a0a0b;stroke:rgba(255,255,255,.75);stroke-width:1.2;transition:fill .3s,stroke .3s}
+.xlines .nm{fill:#fff;font:600 9.5px Inter,sans-serif;letter-spacing:.04em;display:none}
+.xlines .hot .ld{stroke:var(--acc)}
+.xlines .hot .dt{fill:var(--acc);stroke:#c9d2ff}
+.xv .part{position:relative;z-index:2;display:flex;gap:14px;align-items:flex-start;width:100%;margin:0;padding:16px 2px 14px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),border-color .3s}
+.xv .part::before,.xv .part::after{display:none}
+.xv .part:hover{transform:none;background:none}
+.xv.on .part{opacity:1;transform:none;transition-delay:calc(var(--d) * 70ms)}
+.xv.on.hasHot .part:not(.hot){opacity:.42;transition-delay:0s}
+.xv .part.hot,.xv .part.on{border-top-color:var(--acc);background:none}
+.xv .part:focus-visible{opacity:1;transform:none;outline:2px solid var(--acc);outline-offset:4px}
+.xv .p0,.xv .p1,.xv .p2,.xv .p3{grid-column:1;flex-direction:row-reverse;text-align:right}
+.xv .p4,.xv .p5,.xv .p6,.xv .p7{grid-column:3}
+.xv .p0,.xv .p4{grid-row:1}.xv .p1,.xv .p5{grid-row:2}.xv .p2,.xv .p6{grid-row:3}.xv .p3,.xv .p7{grid-row:4}
+.part .no{flex:none;font:500 12.5px/1.6 "Inter Tight",Inter,sans-serif;letter-spacing:.1em;color:var(--mute);padding-top:3px;transition:color .3s}
+.part .pt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.xv .p0 .pt,.xv .p1 .pt,.xv .p2 .pt,.xv .p3 .pt{align-items:flex-end}
+.part .t{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(17px,1.5vw,19px);font-weight:500;letter-spacing:-.015em;line-height:1.2;color:#ececf0;transition:color .3s}
+.part .org{font-size:13.5px;color:var(--mute);line-height:1.4}
+.part .pill{font-size:12px;padding:2px 9px}
+.part.hot .no,.part.on .no{color:var(--acc)}
+.part.hot .t{color:#fff}
+.xv.nogl{grid-template-columns:minmax(0,1fr) 0 minmax(0,1fr)}
+.xv.nogl .xstage,.xv.nogl .xlines{display:none}
+@media(min-width:901px) and (min-height:640px){.xsec:not(.still){height:270vh;padding-block:0}.xsec:not(.still) .xpin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:900px){.xv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.xstage{grid-column:1/-1;grid-row:auto;height:min(96vw,460px);min-height:0;margin-bottom:10px}.xv .part{grid-column:auto!important;grid-row:auto!important;flex-direction:column!important;text-align:left!important;gap:6px;opacity:1;transform:none;padding:14px 0 12px}.xv .part .pt{align-items:flex-start!important}.part .org{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.xlines .nm{display:block}.xv.nogl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(12px,4vw,40px);background:rgba(5,5,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .3s ease}
+.modal .panel{width:100%;max-width:640px;max-height:88vh;background:#1b1b20;margin:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+body.lock{overflow:hidden}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static}.side .empty{display:none}.rail,.stub,.tile::before,.tile::after{display:none}.panel{max-height:none;max-width:none;margin-top:1.25rem}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.kit div:nth-child(3){padding-left:0;border-left:0}.kit div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:700px){.about,.links{grid-template-columns:minmax(0,1fr)}.about .ph{max-width:260px}.shot{height:240px}}
 @media(max-width:600px){.kit{grid-template-columns:minmax(0,1fr)}.kit div,.kit div+div{padding-left:0;border-left:0}.kit div+div{border-top:1px solid var(--line)}}
@@ -251,11 +298,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="built">
-  <div class="wrap">
-    <h2 class="rv">Things I've Built</h2>
-    <p class="lede rv">Products, prototypes and projects. Tap one to see what it does and open it.</p>
-    <div class="split" data-list="built"></div>
+<section class="band xsec" id="built">
+  <div class="xpin">
+    <div class="wrap">
+      <h2 class="rv">Things I've Built</h2>
+      <p class="lede rv">Eight parts, one way of building. Pick a part to see what it does and open it.</p>
+      <div class="xbox" data-list="built" data-mode="explode"></div>
+    </div>
   </div>
 </section>
 
@@ -464,19 +513,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   /* ===== Story sections: list left, sticky panel right ===== */
   for (const box of document.querySelectorAll("[data-list]")) {
-    const key = box.dataset.list, items = DATA[key];
-    box.innerHTML = `<div class="list"><div class="rail"></div><div class="stub"></div>${items.map((d, i) => {
+    const key = box.dataset.list, items = DATA[key], mode = box.dataset.mode, grid = mode === "grid" || mode === "explode";
+    if (mode === "explode") box.innerHTML = `<div class="list xv"><div class="xstage"><canvas aria-hidden="true"></canvas><div class="xfig" aria-hidden="true"><b>Fig. 1</b> &nbsp;Exploded view · ${items.length} parts</div><div class="xcue" aria-hidden="true">Scroll to take it apart</div></div><svg class="xlines" aria-hidden="true"></svg>${items.map((d, i) => `<button class="tile part p${i}" type="button" data-i="${i}" aria-expanded="false" style="--d:${i % 4 + (i > 3 ? 0.5 : 0)}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="pt"><span class="pill ${d.status[0]}"><span class="dot"></span>${esc(d.status[1])}</span><span class="t">${esc(d.title)}</span><span class="org">${esc(d.org)}</span></span></button>`).join("")}</div>`;
+    else box.innerHTML = `<div class="list"><div class="rail"></div><div class="stub"></div>${items.map((d, i) => {
       const head = d.status
         ? `<span class="pill ${d.status[0]}"><span class="dot"></span>${esc(d.status[1])}</span>`
         : (d.logo ? `<div class="mono logo"><img src="${esc(d.logo)}" alt="${esc(d.org)} logo"></div>` : `<div class="mono">${esc(d.mono)}</div>`);
       return `<button class="tile rv" type="button" data-i="${i}" aria-expanded="false"><div class="top">${head}</div><h3>${esc(d.title)}</h3><div class="org">${esc(d.org)}</div><div class="when">${esc(d.when)}</div>${d.sum ? `<p class="sum">${esc(d.sum)}</p>` : ""}<span class="more">${key === "built" ? "Open project →" : "Explore story →"}</span></button>`;
-    }).join("")}</div><div class="side"><div class="empty">Pick a card to see the full story here.</div></div>`;
+    }).join("")}</div>${grid ? "" : `<div class="side"><div class="empty">Pick a card to see the full story here.</div></div>`}`;
 
     const side = box.querySelector(".side"), list = box.querySelector(".list");
     const rail = list.querySelector(".rail"), stub = list.querySelector(".stub");
     const head = box.closest(".wrap").querySelector("h2");
     const BRANCH = 46;
     const layoutRail = () => {
+      if (grid) return;
       const tiles = list.querySelectorAll(".tile");
       if (!tiles.length || !head) return;
       const top = head.offsetTop + head.offsetHeight / 2 - list.offsetTop;
@@ -488,12 +539,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     if ("ResizeObserver" in window) { const railRo = new ResizeObserver(layoutRail); railRo.observe(list); railRo.observe(head); railRo.observe(box.closest(".wrap")); }
     window.addEventListener("load", layoutRail);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutRail);
-    let active = -1;
+    let active = -1, modal = null;
     const shut = () => {
       active = -1;
       box.querySelectorAll(".tile").forEach(t => { t.classList.remove("on"); t.setAttribute("aria-expanded", "false"); });
       const p = box.querySelector(".panel"); if (p) p.remove();
-      side.innerHTML = `<div class="empty">Pick a card to see the full story here.</div>`;
+      if (modal) { modal.remove(); modal = null; document.body.classList.remove("lock"); }
+      if (side) side.innerHTML = `<div class="empty">Pick a card to see the full story here.</div>`;
     };
     const show = (i, tile) => {
       const d = items[i];
@@ -513,12 +565,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       const panel = document.createElement("div");
       panel.className = "panel anim";
       panel.innerHTML = html;
-      if (narrow()) { tile.after(panel); } else { side.innerHTML = ""; side.appendChild(panel); }
-      panel.querySelector(".cls").addEventListener("click", () => { shut(); tile.focus(); });
+      if (grid) {
+        if (modal) modal.remove();
+        modal = document.createElement("div");
+        modal.className = "modal";
+        modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", d.title);
+        modal.appendChild(panel);
+        modal.addEventListener("click", e => { if (e.target === modal) { shut(); tile.focus({ preventScroll: true }); } });
+        modal.addEventListener("keydown", e => { if (e.key === "Escape") { shut(); tile.focus({ preventScroll: true }); } });
+        document.body.appendChild(modal); document.body.classList.add("lock");
+        panel.querySelector(".cls").focus({ preventScroll: true });
+      } else if (narrow()) { tile.after(panel); } else { side.innerHTML = ""; side.appendChild(panel); }
+      panel.querySelector(".cls").addEventListener("click", () => { shut(); tile.focus({ preventScroll: true }); });
       panel.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
         const g = panel.querySelector(".gal"); g.scrollBy({ left: +b.dataset.g * g.clientWidth, behavior: reduce ? "auto" : "smooth" });
       }));
-      if (narrow()) setTimeout(() => panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }), 60);
+      if (narrow() && !grid) setTimeout(() => panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }), 60);
     };
     list.addEventListener("click", e => {
       const t = e.target.closest(".tile"); if (!t) return;
@@ -688,6 +750,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     rvs.forEach(el => io.observe(el));
   } else rvs.forEach(el => el.classList.add("in"));
 
+  let metalCanvas = null;
   /* ===== 3D: 27 brushed metal blocks that assemble into a cube ===== */
   const canvas = document.getElementById("bg");
   if (window.THREE) {
@@ -724,6 +787,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       const img = g.getImageData(0, 0, 512, 512), px = img.data;
       for (let i = 0; i < px.length; i += 4) { const n = (rnd() - 0.5) * 34; px[i] += n; px[i + 1] += n; px[i + 2] += n; }
       g.putImageData(img, 0, 0);
+      metalCanvas = tc;
       const tex = new T.CanvasTexture(tc);
       tex.wrapS = tex.wrapT = T.RepeatWrapping;
 
@@ -780,6 +844,179 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
+    }
+  }
+
+  /* ===== Things I've Built: the same cube, taken apart as an exploded drawing.
+     The 8 corner blocks are the 8 projects; leader lines tie each block to its part label. ===== */
+  const xsec = document.getElementById("built");
+  const xv = xsec && xsec.querySelector(".xv");
+  if (xv) {
+    const stage = xv.querySelector(".xstage"), xc = stage.querySelector("canvas"), svg = xv.querySelector(".xlines");
+    const parts = [...xv.querySelectorAll(".part")];
+    const pinMq = window.matchMedia("(min-width:901px) and (min-height:640px)");
+    if (reduce) xsec.classList.add("still");
+    let xr = null;
+    if (window.THREE) { try { xr = new THREE.WebGLRenderer({ canvas: xc, antialias: true, alpha: true }); } catch (e) { xr = null; } }
+    if (!xr) { xv.classList.add("nogl", "on"); xsec.classList.add("still"); }
+    else {
+      const T = THREE;
+      xr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new T.Scene(), cam3 = new T.PerspectiveCamera(28, 1, 0.1, 100);
+      scene.add(new T.HemisphereLight(0xffffff, 0x222226, 0.55));
+      const key = new T.DirectionalLight(0xffffff, 0.85); key.position.set(4, 7, 6); scene.add(key);
+      const rim = new T.DirectionalLight(0xdfe6ff, 0.22); rim.position.set(-6, -3, -5); scene.add(rim);
+      const glow = new T.PointLight(0x4f6bed, 0.45, 30); glow.position.set(-6, -5, 7); scene.add(glow);
+
+      const tex = metalCanvas ? new T.CanvasTexture(metalCanvas) : null;
+      if (tex) tex.wrapS = tex.wrapT = T.RepeatWrapping;
+      const mat = (color, metalness, roughness, emissive) => new T.MeshStandardMaterial(Object.assign(
+        { color, metalness, roughness },
+        tex ? { map: tex, roughnessMap: tex, bumpMap: tex, bumpScale: 0.025 } : {},
+        emissive ? { emissive, emissiveIntensity: 0.6 } : {}));
+      const graphite = mat(0x4a4d55, 0.55, 0.85), steel = mat(0xc4c8d0, 0.55, 0.72, 0x111318), blue = mat(0x4f6bed, 0.45, 0.65, 0x0c1440);
+      const size = 0.62, step = 0.69;
+      const geo = new T.BoxGeometry(size, size, size), egeo = new T.EdgesGeometry(geo);
+      const eDim = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1 });
+      const eHi = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38 });
+      const eHot = new T.LineBasicMaterial({ color: 0xb8c4ff, transparent: true, opacity: 0.95 });
+      const grp = new T.Group(); scene.add(grp);
+      const blocks = [], corners = [];
+      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+        const corner = x !== 0 && y !== 0 && z !== 0;
+        const m = new T.Mesh(geo, corner ? steel : graphite), e = new T.LineSegments(egeo, corner ? eHi : eDim);
+        m.add(e); grp.add(m);
+        const b = { m, e, x, y, z, corner, lift: 0, part: -1 };
+        blocks.push(b); if (corner) corners.push(b);
+      }
+      /* Drawing aids: a dashed ghost of the assembled cube and the assembly axis */
+      const whole = 2 * step + size;
+      const ghost = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(whole, whole, whole)), new T.LineDashedMaterial({ color: 0xffffff, dashSize: 0.07, gapSize: 0.07, transparent: true, opacity: 0 }));
+      ghost.computeLineDistances(); grp.add(ghost);
+      const axis = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0, -3.2, 0), new T.Vector3(0, 3.2, 0)]), new T.LineDashedMaterial({ color: 0x4f6bed, dashSize: 0.12, gapSize: 0.1, transparent: true, opacity: 0 }));
+      axis.computeLineDistances(); grp.add(axis);
+
+      const BX = 0.5, BY = 0.55;
+      const place = (b, E, t) => {
+        let px = b.x * step * (1 + 0.95 * E), py = b.y * step * (1 + 1.9 * E), pz = b.z * step * (1 + 0.95 * E);
+        if (b.corner) { const k = 0.3 * E + b.lift * 0.4; px += b.x * k; py += b.y * k; pz += b.z * k; }
+        if (!reduce) py += Math.sin(t * 0.9 + b.y * 1.7 + b.x * 0.6) * 0.035 * E;
+        b.m.position.set(px, py, pz);
+      };
+
+      /* Give each corner block its part: left column gets the blocks on screen left, top to bottom */
+      const v = new T.Vector3();
+      cam3.position.set(0, 0, 14); cam3.updateProjectionMatrix(); cam3.updateMatrixWorld();
+      grp.rotation.set(BX, BY, 0); blocks.forEach(b => place(b, 1, 0)); grp.updateMatrixWorld(true);
+      const scr = corners.map(b => { b.m.getWorldPosition(v).project(cam3); return { b, x: v.x, y: v.y }; }).sort((a, b) => a.x - b.x);
+      const byPart = [];
+      [scr.slice(0, 4), scr.slice(4)].forEach((col, c) => col.sort((a, b) => b.y - a.y).forEach((o, r) => { o.b.part = c * 4 + r; byPart[c * 4 + r] = o.b; }));
+
+      const NS = "http://www.w3.org/2000/svg";
+      const marks = parts.map((_, i) => {
+        const g = document.createElementNS(NS, "g");
+        g.innerHTML = `<polyline class="ld"/><circle class="dt" r="3.5"/><text class="nm" text-anchor="middle" dy="0.36em">${String(i + 1).padStart(2, "0")}</text>`;
+        svg.appendChild(g);
+        return { g, pl: g.querySelector("polyline"), dt: g.querySelector("circle"), nm: g.querySelector("text") };
+      });
+
+      let W = 1, H = 1;
+      const fit = () => { W = stage.clientWidth || 1; H = stage.clientHeight || 1; xr.setSize(W, H, false); cam3.aspect = W / H; cam3.updateProjectionMatrix(); };
+      if ("ResizeObserver" in window) new ResizeObserver(fit).observe(stage); else window.addEventListener("resize", fit);
+      fit();
+
+      /* Hover a label or a block: both light up together */
+      let hoverTile = -1, hoverBlock = -1, lastHot = -2, wasPin = null;
+      parts.forEach((p, i) => {
+        p.addEventListener("pointerenter", () => { hoverTile = i; });
+        p.addEventListener("pointerleave", () => { if (hoverTile === i) hoverTile = -1; });
+        p.addEventListener("focus", () => { hoverTile = i; });
+        p.addEventListener("blur", () => { if (hoverTile === i) hoverTile = -1; });
+      });
+      const ray = new T.Raycaster(), mv = new T.Vector2(), meshes = blocks.map(b => b.m);
+      const pick = e => {
+        const rc = xc.getBoundingClientRect();
+        mv.set((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1);
+        ray.setFromCamera(mv, cam3);
+        const h = ray.intersectObjects(meshes, false)[0];
+        const b = h && blocks[meshes.indexOf(h.object)];
+        return b && b.corner ? b.part : -1;
+      };
+      xc.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; hoverBlock = pick(e); xc.style.cursor = hoverBlock > -1 ? "pointer" : ""; });
+      xc.addEventListener("pointerleave", () => { hoverBlock = -1; xc.style.cursor = ""; });
+      xc.addEventListener("click", e => { const i = pick(e); if (i > -1) parts[i].click(); });
+
+      let cur = reduce ? 1 : 0, live = false, running = false;
+      const ease = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+      const xframe = now => {
+        if (!live) { running = false; document.body.classList.remove("xon"); return; }
+        const t = now * 0.001, vh = window.innerHeight, r = xsec.getBoundingClientRect();
+        const pin = pinMq.matches && !reduce;
+        let want = 1;
+        if (!reduce) {
+          if (pin) want = clamp01((-r.top / Math.max(1, r.height - vh) - 0.06) / 0.5);
+          else { const sr = stage.getBoundingClientRect(); want = clamp01((vh * 0.88 - sr.top) / (vh * 0.62)); }
+        }
+        cur += (want - cur) * (reduce ? 1 : 0.08);
+        if (Math.abs(want - cur) < 0.0005) cur = want;
+        const E = ease(cur);
+        xv.classList.toggle("on", !pin || E > 0.72);
+        if (pin !== wasPin) { wasPin = pin; xv.classList.toggle("pin", pin); marks.forEach(m => m.dt.setAttribute("r", pin ? 3.5 : 10)); }
+        document.body.classList.toggle("xon", r.top < vh * 0.4 && r.bottom > vh * 0.6);
+
+        const open = parts.findIndex(p => p.classList.contains("on"));
+        const hot = hoverTile > -1 ? hoverTile : hoverBlock > -1 ? hoverBlock : open;
+        if (hot !== lastHot) {
+          lastHot = hot;
+          parts.forEach((p, i) => p.classList.toggle("hot", i === hot));
+          marks.forEach((m, i) => m.g.classList.toggle("hot", i === hot));
+          xv.classList.toggle("hasHot", hot > -1);
+        }
+
+        const drift = reduce ? 0 : 1;
+        grp.rotation.set(BX + Math.sin(t * 0.3) * 0.03 * drift, BY + Math.sin(t * 0.21) * 0.1 * drift - (1 - E) * 0.5, 0);
+        for (const b of blocks) {
+          const isHot = b.corner && b.part === hot;
+          b.lift += ((isHot ? 1 : 0) - b.lift) * (reduce ? 1 : 0.14);
+          place(b, E, t);
+          if (b.corner) { b.m.material = isHot ? blue : steel; b.e.material = isHot ? eHot : eHi; }
+        }
+        ghost.material.opacity = 0.22 * E; axis.material.opacity = 0.5 * E;
+        const R = 2 + 1.8 * E;
+        cam3.position.set(0, 0, R / Math.tan(14 * Math.PI / 180) / Math.min(1, cam3.aspect));
+        cam3.lookAt(0, 0, 0); cam3.updateMatrixWorld();
+        grp.updateMatrixWorld(true);
+        xr.render(scene, cam3);
+
+        /* Leader lines: from block, out to an elbow, into the label (desktop); numbered tags on phones */
+        const sl = stage.offsetLeft, st = stage.offsetTop, k = clamp01((E - 0.62) / 0.3);
+        for (let i = 0; i < marks.length; i++) {
+          const b = byPart[i], m = marks[i], tile = parts[i];
+          if (!b) continue;
+          b.m.getWorldPosition(v).project(cam3);
+          const bx = sl + (v.x + 1) / 2 * W, by = st + (1 - v.y) / 2 * H;
+          m.dt.setAttribute("cx", bx.toFixed(1)); m.dt.setAttribute("cy", by.toFixed(1));
+          if (pin) {
+            const left = i < 4, ax = left ? tile.offsetLeft + tile.offsetWidth + 6 : tile.offsetLeft - 6, ay = tile.offsetTop + 27;
+            const ex = ax + (left ? 22 : -22);
+            const len = Math.hypot(bx - ex, by - ay) + 22;
+            const ki = clamp01(k * 1.5 - (i % 4) * 0.12);
+            m.pl.setAttribute("points", `${bx.toFixed(1)},${by.toFixed(1)} ${ex.toFixed(1)},${ay} ${ax.toFixed(1)},${ay}`);
+            m.pl.style.strokeDasharray = len; m.pl.style.strokeDashoffset = len * (1 - ki);
+            m.pl.style.display = "";
+            m.g.style.opacity = ki > 0 ? Math.min(1, ki * 3) : 0;
+          } else {
+            m.pl.style.display = "none";
+            m.nm.setAttribute("x", bx.toFixed(1)); m.nm.setAttribute("y", by.toFixed(1));
+            m.g.style.opacity = clamp01((E - 0.45) / 0.3);
+          }
+        }
+        requestAnimationFrame(xframe);
+      };
+      const start = () => { if (live && !running) { running = true; requestAnimationFrame(xframe); } };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(es => { live = es[0].isIntersecting; start(); }, { rootMargin: "60% 0px" }).observe(xsec);
+      } else { live = true; start(); }
     }
   }
 }
