@@ -371,7 +371,6 @@ body.xon #bg,body.jon #bg{opacity:0}
 @media(max-width:900px){
 .jv{grid-template-columns:minmax(0,1fr)}
 .jstage{height:min(92vw,440px);min-height:0;margin-bottom:8px}
-.jv .xlines .ld{display:none}
 .jv .xlines .nm{display:block}
 }
 /* Plain styling: status as coloured text, eyebrows in normal case, toolkit and certificates without card boxes */
@@ -389,6 +388,14 @@ body.xon #bg,body.jon #bg{opacity:0}
 .xfig,.xcue{font:400 12.5px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none}
 .xfig b{font-weight:600}
 .jrow .no,.xv .part .no{display:none}
+.jlogo{flex:none;width:40px;height:40px;margin-top:2px;padding:5px;border-radius:11px;background:#fff}
+.jlogo img,.jbadge img{width:100%;height:100%;object-fit:contain;display:block}
+.jbadge{position:absolute;left:0;top:0;z-index:3;width:36px;height:36px;padding:4px;border:0;border-radius:10px;background:#fff;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.5);transition:box-shadow .3s,scale .3s;will-change:transform}
+.jbadge.hot{scale:1.15;box-shadow:0 0 0 2px var(--acc),0 8px 26px rgba(79,107,237,.55)}
+.jbadge:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.jv .xlines .nm{display:none!important}
+.jv.nogl .jbadge{display:none}
+@media(min-width:901px){.jbadge{display:none}}
 .kgrid{padding:0;background:none;border:0;border-radius:0;gap:0}
 .kgrid .ktile{background:none;border:0;border-radius:0;border-top:1px solid var(--line);padding:22px 28px 22px 0}
 .kgrid .ktile:nth-child(2),.kgrid .ktile:nth-child(4){padding-left:28px;border-left:1px solid var(--line)}
@@ -398,7 +405,8 @@ body.xon #bg,body.jon #bg{opacity:0}
 .certs.bento>.cert .cimg{border-radius:16px;border:1px solid var(--line)}
 .certs.bento>.cert .cb{padding:20px 0 0}
 @media(max-width:900px){
-.jrow .no,.xv .part .no{display:block}
+.xv .part .no{display:block}
+.jbadge{width:32px;height:32px}
 .kgrid .ktile,.kgrid .ktile:nth-child(2),.kgrid .ktile:nth-child(4){padding:20px 0;border-left:0}
 }
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(12px,4vw,40px);background:rgba(5,5,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .3s ease}
@@ -1240,7 +1248,7 @@ body.lock{overflow:hidden}
     const roles = [];
     LAYERS.forEach(L => L.items.forEach((d, k) => roles.push({ d, y: L.y, zs: SLOTS[Math.min(3, L.items.length)][k] || [] })));
     let n = 0;
-    jbox.innerHTML = `<div class="jv"><div class="jstage"><canvas aria-hidden="true"></canvas><div class="xfig" aria-hidden="true"><b>Fig. 2</b> The layers I built on</div></div><svg class="xlines" aria-hidden="true"></svg><div class="jparts">${LAYERS.map(L => `<div class="jgrp"><h3 class="jgh">${esc(L.name)}</h3>${L.items.map(d => { const i = n++; return `<button class="jrow" type="button" data-j="${i}"><span class="no">${pad2(i + 1)}</span><span class="pt"><span class="jw">${esc(d.when)}</span><span class="t">${esc(d.title)}</span><span class="org">${esc(d.org)}</span>${L.res(d) ? `<span class="jres">${esc(L.res(d))}</span>` : ""}</span></button>`; }).join("")}</div>`).join("")}</div></div>`;
+    jbox.innerHTML = `<div class="jv"><div class="jstage"><canvas aria-hidden="true"></canvas><div class="xfig" aria-hidden="true"><b>Fig. 2</b> The layers I built on</div></div><svg class="xlines" aria-hidden="true"></svg><div class="jparts">${LAYERS.map(L => `<div class="jgrp"><h3 class="jgh">${esc(L.name)}</h3>${L.items.map(d => { const i = n++; return `<button class="jrow" type="button" data-j="${i}"><span class="jlogo"><img src="${esc(d.logo)}" alt=""></span><span class="pt"><span class="jw">${esc(d.when)}</span><span class="t">${esc(d.title)}</span><span class="org">${esc(d.org)}</span>${L.res(d) ? `<span class="jres">${esc(L.res(d))}</span>` : ""}</span></button>`; }).join("")}</div>`).join("")}</div></div>`;
     const jv = jbox.querySelector(".jv"), stage = jv.querySelector(".jstage"), cvs = stage.querySelector("canvas"), svg = jv.querySelector(".xlines");
     const rowsEl = [...jv.querySelectorAll(".jrow")];
     let hoverRow = -1, hoverBlock = -1, lastHot = -2;
@@ -1296,6 +1304,16 @@ body.lock{overflow:hidden}
         svg.appendChild(g);
         return { g, pl: g.querySelector("polyline"), dt: g.querySelector("circle"), nm: g.querySelector("text") };
       });
+      /* logo badges pinned to each part of the cube */
+      const badges = roles.map((r, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "jbadge"; b.setAttribute("aria-label", r.d.title + ", " + r.d.org);
+        b.innerHTML = `<img src="${esc(r.d.logo)}" alt="">`;
+        b.addEventListener("pointerenter", () => { hoverRow = i; });
+        b.addEventListener("pointerleave", () => { if (hoverRow === i) hoverRow = -1; });
+        b.addEventListener("click", () => openStory(r.d, rowsEl[i]));
+        jv.appendChild(b); return b;
+      });
       let W = 1, H = 1;
       const fit = () => { W = stage.clientWidth || 1; H = stage.clientHeight || 1; jr.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
       if ("ResizeObserver" in window) new ResizeObserver(fit).observe(stage); else window.addEventListener("resize", fit);
@@ -1318,7 +1336,7 @@ body.lock{overflow:hidden}
         const E = ease(cur);
         const hot = hoverRow > -1 ? hoverRow : hoverBlock;
         setHot(hot);
-        if (narrowNow !== wasNarrow) { wasNarrow = narrowNow; marks.forEach(m => m.dt.setAttribute("r", narrowNow ? 10 : 3.5)); }
+        if (narrowNow !== wasNarrow) { wasNarrow = narrowNow; marks.forEach(m => m.dt.setAttribute("r", 3.5)); }
         const drift = reduce ? 0 : 1;
         grp.rotation.set(BX + Math.sin(t * 0.3) * 0.03 * drift, BY + Math.sin(t * 0.2) * 0.12 * drift, 0);
         for (const b of blocks) {
@@ -1331,25 +1349,47 @@ body.lock{overflow:hidden}
           b.e.material = isHot ? eHot : eDim;
         }
         ghost.material.opacity = 0.22 * E; axis.material.opacity = 0.5 * E;
-        const R = 1.9 + 1.2 * E;
+        const R = (1.9 + 1.2 * E) * (narrowNow ? 1.28 : 1);
         cam.position.set(0, 0, R / Math.tan(14 * Math.PI / 180) / Math.min(1, cam.aspect));
         cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); grp.updateMatrixWorld(true);
         jr.render(scene, cam);
-        /* leader lines from each part to its row (desktop); numbered tags on phones */
+        /* leader lines: to the logo in the list (desktop) or to logos beside the cube (phones) */
         const sl = stage.offsetLeft, st = stage.offsetTop;
+        const anc = [];
         roles.forEach((r, i) => {
           acc.set(0, 0, 0); let c = 0;
           for (const b of blocks) if (b.role === i) { acc.add(b.m.getWorldPosition(v)); c++; }
           acc.divideScalar(c || 1).project(cam);
           const bx = sl + (acc.x + 1) / 2 * W, by = st + (1 - acc.y) / 2 * H, m = marks[i];
           m.dt.setAttribute("cx", bx.toFixed(1)); m.dt.setAttribute("cy", by.toFixed(1));
-          if (!narrowNow) {
-            const row = rowsEl[i], gp = row.offsetParent === jv ? 0 : 0;
-            const rr = row.getBoundingClientRect(), jr2 = jv.getBoundingClientRect();
-            const ax = rr.left - jr2.left - 8, ay = rr.top - jr2.top + 22 + gp, ex = ax - 22;
-            m.pl.setAttribute("points", `${bx.toFixed(1)},${by.toFixed(1)} ${ex.toFixed(1)},${ay.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}`);
-          } else { m.nm.setAttribute("x", bx.toFixed(1)); m.nm.setAttribute("y", by.toFixed(1)); }
+          anc.push([bx, by]);
+          badges[i].classList.toggle("hot", i === hot);
         });
+        const jb = jv.getBoundingClientRect();
+        if (!narrowNow) {
+          /* desktop: line from each part to its logo in the list */
+          roles.forEach((r, i) => {
+            const lg = rowsEl[i].querySelector(".jlogo").getBoundingClientRect();
+            const ax = lg.left - jb.left - 6, ay = lg.top - jb.top + lg.height / 2, ex = ax - 22, [bx, by] = anc[i];
+            marks[i].pl.setAttribute("points", `${bx.toFixed(1)},${by.toFixed(1)} ${ex.toFixed(1)},${ay.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}`);
+          });
+        } else {
+          /* phones: logos sit in columns beside the cube, one line each */
+          const BS = 32, gap = 40, top = st + BS / 2 + 4, bot = st + H - BS / 2 - 4;
+          const sides = { l: [], r: [] };
+          anc.forEach(([bx, by], i) => sides[bx < sl + W / 2 ? "l" : "r"].push({ i, y: by }));
+          Object.entries(sides).forEach(([side, list]) => {
+            list.sort((a, b) => a.y - b.y);
+            list.forEach((o, k) => { o.y = Math.max(o.y, k ? list[k - 1].y + gap : top); });
+            for (let k = list.length - 1; k >= 0; k--) { const lim = k === list.length - 1 ? bot : list[k + 1].y - gap; if (list[k].y > lim) list[k].y = lim; }
+            const x = side === "l" ? sl + BS / 2 + 2 : sl + W - BS / 2 - 2;
+            list.forEach(o => {
+              const [bx, by] = anc[o.i], ex = side === "l" ? x + BS / 2 + 4 : x - BS / 2 - 4;
+              badges[o.i].style.transform = `translate(${x.toFixed(1)}px,${o.y.toFixed(1)}px) translate(-50%,-50%)`;
+              marks[o.i].pl.setAttribute("points", `${bx.toFixed(1)},${by.toFixed(1)} ${ex.toFixed(1)},${o.y.toFixed(1)}`);
+            });
+          });
+        }
         requestAnimationFrame(frame);
       };
       const start = () => { if (live && !running) { running = true; requestAnimationFrame(frame); } };
