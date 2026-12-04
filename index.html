@@ -106,23 +106,73 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#ffffff;text-decoration:none;font-weight:600}
 .cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .cta.off{background:var(--card2);color:var(--mute)}
-.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.case{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
-.case:hover{transform:translateY(-4px) scale(1.01);background:var(--card2);border-color:rgba(79,107,237,.45)}
-.case:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.case .cimgw{height:200px;overflow:hidden;border-bottom:1px solid var(--line);background:#151517}
-.case .cimgw img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s}
-.case:hover .cimgw img{transform:scale(1.04)}
 .cbrand{height:100%;display:grid;place-items:center;background:radial-gradient(80% 90% at 50% 40%,rgba(79,107,237,.22),transparent 70%),#111114}
 .cbrand img{width:auto!important;height:84px!important;object-fit:contain;background:#fff;border-radius:16px;padding:10px 14px}
-.case .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
-.case .ck{font-size:13.5px;color:var(--acc);font-weight:600;margin-bottom:8px}
-.case h3{font-size:24px;font-weight:400;letter-spacing:-.02em}
-.case .cq{color:#cfcfd5;font-size:15.5px;margin:10px 0 16px}
-.cstats{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:auto}
-.cstats div b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:26px;line-height:1.1;white-space:nowrap}
-.cstats div span{font-size:13.5px;color:var(--mute)}
-.case .more{margin-top:18px;color:var(--acc);font-weight:600;font-size:14.5px}
+/* Case studies: an editorial index; hovering a row floats its screenshot beside the cursor */
+.cidx{border-top:1px solid var(--line)}
+.crow{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 34px;align-items:center;gap:clamp(16px,2.4vw,32px);width:100%;padding:30px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;transition:opacity .4s ease}
+.crow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.crow:hover::after,.crow:focus-visible::after{transform:scaleX(1)}
+.cidx:hover .crow:not(:hover){opacity:.36}
+.crow:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.cno{align-self:start;padding-top:12px;font:500 13px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.12em;color:var(--mute);transition:color .3s}
+.crow:hover .cno{color:var(--acc)}
+.cti{display:block;font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:clamp(28px,3.1vw,42px);letter-spacing:-.035em;line-height:1.05;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.crow:hover .cti{transform:translateX(10px)}
+.ctg{display:block;margin-top:9px;font-size:13px;font-weight:500;color:var(--acc)}
+.cq{color:#bdbdc4;font-size:15.5px;line-height:1.55}
+.cq{font-size:14.5px;color:#a9a9b1}
+.cres{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-left:clamp(14px,1.6vw,22px);border-left:1px solid rgba(255,255,255,.1);transition:border-color .4s}
+.crow:hover .cres{border-left-color:var(--acc)}
+.cres .pill{font-size:11.5px;padding:2px 9px;margin-bottom:2px}
+.cres b{font:400 clamp(17px,1.45vw,20px)/1.3 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;color:#f2f2f4}
+.crs{font-size:13.5px;line-height:1.45;color:var(--mute)}
+.carr{justify-self:end;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:14px;transition:background .3s,border-color .3s,transform .6s cubic-bezier(.16,1,.3,1)}
+.crow:hover .carr{background:var(--acc);border-color:var(--acc);transform:rotate(45deg)}
+.cth{display:none}
+.cth img,.cpi img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.cprev{position:fixed;left:0;top:0;z-index:5;width:min(380px,30vw);aspect-ratio:16/10;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;background:#111114;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.65);transition:opacity .35s ease;will-change:transform}
+.cprev.on{opacity:1}
+.cpi{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .35s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.cpi.on{opacity:1;transform:none}
+.cpi .cbrand img,.cth .cbrand img{height:56px!important;padding:7px 10px;border-radius:12px}
+.cth .cbrand img{height:36px!important;padding:4px 6px;border-radius:8px}
+.cof,.cnav{display:none}
+/* Phones and tablets: a swipeable deck of story cards, screenshot on top, story below */
+@media(max-width:900px){
+.cidx{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-top:0;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 6px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cidx::-webkit-scrollbar{display:none}
+.crow{flex:0 0 min(82vw,400px);aspect-ratio:5/7;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;padding:22px 20px 22px;border:1px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden;background:#111114;scroll-snap-align:start;transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.crow:not(.cur){opacity:.5;transform:scale(.97)}
+.cidx:hover .crow:not(:hover){opacity:.5}
+.cidx:hover .crow.cur{opacity:1}
+.crow::after{display:none}
+.crow::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,17,20,0) 20%,rgba(17,17,20,.7) 40%,#111114 54%);pointer-events:none}
+.cth{display:block;position:absolute;left:0;right:0;top:0;height:58%;z-index:0}
+.cth img{object-position:top center}
+.cth .cbrand img{height:64px!important;padding:8px 12px;border-radius:14px}
+.cno,.ctt,.cq,.cres,.carr{position:relative;z-index:2}
+.cno{position:absolute;top:14px;left:14px;padding:7px 11px;border-radius:999px;background:rgba(10,10,11,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:11.5px;letter-spacing:.14em}
+.cof{display:inline;color:var(--mute)}
+.carr{position:absolute;top:14px;right:14px;width:36px;height:36px;background:rgba(10,10,11,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(255,255,255,.14)}
+.crow:hover .carr{transform:none;background:rgba(10,10,11,.6);border-color:rgba(255,255,255,.14)}
+.crow.cur .carr{background:var(--acc);border-color:var(--acc)}
+.cti{font-size:clamp(26px,7.4vw,32px)}
+.crow:hover .cti{transform:none}
+.ctg{margin-top:6px}
+.cq{margin-top:12px;font-size:14.5px;color:#c4c4cb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cq{display:none}
+.cres{margin-top:14px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+.cres b{font-size:19px}
+.crow{aspect-ratio:auto;min-height:min(122vw,500px)}
+.cnav{display:flex;align-items:center;gap:14px;margin-top:18px;font:500 12px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.14em;color:var(--mute)}
+.cnav .cnc{color:#fff;min-width:2ch}
+.cnt{flex:1;display:flex;gap:6px}
+.cnt button{flex:1;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.cnt button::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(255,255,255,.14);transition:background .4s}
+.cnt button.on::before{background:var(--acc)}
+.cnt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+}
 .csveil{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);animation:fadeIn .3s ease-out}
 .csveil.out{animation:fadeOut .3s ease-in forwards}
 .cssheet{position:fixed;z-index:41;left:50%;top:50%;width:min(880px,calc(100% - 24px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#111114;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:csIn .5s cubic-bezier(.16,1,.3,1)}
@@ -152,7 +202,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
 .csout b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:28px;line-height:1.1;color:#fff}
 .csout span{font-size:14px;color:var(--mute)}
 .csb .cta{margin-top:28px}
-@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.cshero{height:200px}}
+@media(max-width:760px){.cshero{height:200px}}
 .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .kit div{padding:22px 22px 6px 0}
 .kit div+div{padding-left:22px;border-left:1px solid var(--line)}
@@ -312,7 +362,7 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <h2 class="rv">Case Studies</h2>
     <p class="lede rv">How I took four products from a problem to something real: the thinking, the trade offs and where each one stands.</p>
-    <div class="cgrid" id="cgrid"></div>
+    <div class="cidx" id="cgrid"></div>
   </div>
 </section>
 
@@ -597,6 +647,7 @@ body.lock{overflow:hidden}
     { key: "peopleos", title: "PeopleOS", tag: "Case study · Faclon Labs", img: "img/proj-peopleos.jpg",
       q: "Taking HR from manual checklists to one platform every employee uses.",
       stats: [["80 to 10 min", "onboarding time"], ["170", "users, 100% adoption"]],
+      res: { k: "live", tag: "Live · Result", head: "Onboarding cut from 80 minutes to 10", sub: "Used by all 170 employees, adopted in under three months" },
       lead: "Onboarding a new hire at Faclon Labs took 1 hour 20 minutes of manual steps, and offboarding was a 2 to 3 day sequence of manual processes. I built PeopleOS to run the whole employee lifecycle in one place, and owned it from the first conversation to company wide rollout.",
       meta: [["My role", "Sole owner: scoping, requirements, build, launch"], ["Users", "Five roles, from HR and leaders to every employee"], ["Status", "Live, 170 users"], ["Built with", "AI assisted development"]],
       sections: [
@@ -609,6 +660,7 @@ body.lock{overflow:hidden}
     { key: "integrity", title: "Integrity Portal", tag: "Case study · Faclon Labs", img: "img/proj-integrity-portal.jpg",
       q: "Anonymous reporting that stays anonymous, without inviting spam.",
       stats: [["3", "tokens per employee each month"], ["4", "roles with separate views"]],
+      res: { k: "rev", tag: "Prototype · Where it stands", head: "Working prototype pitched to the founders", sub: "Built across all four roles, awaiting leadership approval" },
       lead: "Employees need a safe way to raise concerns, including concerns about leadership. The hard part is trust: full anonymity invites spam and false complaints, while a normal login makes reporters traceable. I spotted the gap unprompted, designed a way around that trade off and pitched it to the founders.",
       meta: [["My role", "Identified, scoped, designed and prototyped"], ["Users", "Employees, HR, CEO, Co Founder"], ["Status", "Pitched to CEO and Co Founder"], ["Timeline", "Oct 2026"]],
       sections: [
@@ -621,6 +673,7 @@ body.lock{overflow:hidden}
     { key: "spec", title: "Spec Agent", tag: "Case study · Independent build", img: "img/proj-spec-agent.jpg",
       q: "Turning messy notes into a clear PRD and Jira stories, on your own machine.",
       stats: [["4", "steps from notes to stories"], ["100%", "local, runs offline"]],
+      res: { k: "live", tag: "Open source · Result", head: "Raw notes to a PRD and Jira stories in 4 steps", sub: "Works end to end, fully offline on a local model" },
       lead: "Turning call notes, emails and feature requests into a clear PRD takes hours of structured thinking. Spec Agent does the first pass for you: it asks the questions a good PM would ask, writes the PRD, reviews its own draft and turns it into user stories.",
       meta: [["My role", "Solo builder"], ["Model", "Qwen 2.5 14B via Ollama"], ["Platform", "Windows desktop app"], ["Status", "Open source on GitHub"]],
       sections: [
@@ -633,6 +686,7 @@ body.lock{overflow:hidden}
     { key: "rvdcentral", title: "RVD Central", tag: "Case study · R.V. Desai Design", img: "", brand: "img/rvd-logo.png",
       q: "Bringing a consultancy's P&L, BOQs and proposals into one platform.",
       stats: [["3", "core workflows in one place"], ["Solo", "scoped and built"]],
+      res: { k: "rev", tag: "In review · Where it stands", head: "P&L, BOQs and proposals in one platform", sub: "Built solo, now with the firm's leadership for review" },
       lead: "At R.V. Desai Design, P&L tracking, bills of quantities and proposals ran on spreadsheets and documents. Having done that work there myself, I scoped a single operations platform for the firm and am building it with AI assisted development.",
       meta: [["My role", "Solo builder"], ["For", "R.V. Desai Design, MEPF and PMC"], ["Status", "Under leadership review"], ["Timeline", "Nov 2026 to present"]],
       sections: [
@@ -644,7 +698,70 @@ body.lock{overflow:hidden}
       link: null }
   ];
   const cg = document.getElementById("cgrid");
-  cg.innerHTML = CASES.map((c, i) => `<button class="case rv" type="button" data-cs="${i}"><div class="cimgw">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)} screenshot" loading="lazy">` : `<div class="cbrand"><img src="${esc(c.brand)}" alt="${esc(c.title)} logo"></div>`}</div><div class="cbody"><div class="ck">${esc(c.tag)}</div><h3>${esc(c.title)}</h3><p class="cq">${esc(c.q)}</p><div class="cstats">${c.stats.map(st => `<div><b>${esc(st[0])}</b><span>${esc(st[1])}</span></div>`).join("")}</div><span class="more">Read case study →</span></div></button>`).join("");
+  const shot = c => c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<div class="cbrand"><img src="${esc(c.brand)}" alt=""></div>`;
+  cg.innerHTML = CASES.map((c, i) => `<button class="crow rv" type="button" data-cs="${i}" aria-label="Read the ${esc(c.title)} case study"><span class="cno">${String(i + 1).padStart(2, "0")}<span class="cof"> / ${String(CASES.length).padStart(2, "0")}</span></span><span class="ctt"><span class="cti">${esc(c.title)}</span><span class="ctg">${esc(c.tag.replace(/^Case study · /, ""))}</span></span><span class="cq">${esc(c.q)}</span><span class="cres"><span class="pill ${c.res.k}"><span class="dot"></span>${esc(c.res.tag)}</span><b>${esc(c.res.head)}</b><span class="crs">${esc(c.res.sub)}</span></span><span class="carr" aria-hidden="true">↗</span><span class="cth" aria-hidden="true">${shot(c)}</span></button>`).join("");
+
+  /* Phone deck: counter and progress segments under the cards */
+  const pad2 = n => String(n).padStart(2, "0");
+  const cnav = document.createElement("div");
+  cnav.className = "cnav";
+  cnav.innerHTML = `<span class="cnc">01</span><span class="cnt">${CASES.map((c, i) => `<button type="button" aria-label="Show ${esc(c.title)}" data-go="${i}"></button>`).join("")}</span><span>${pad2(CASES.length)}</span>`;
+  cg.after(cnav);
+  const cnc = cnav.querySelector(".cnc"), segs = [...cnav.querySelectorAll("[data-go]")];
+  let ccur = -1;
+  const setCur = i => {
+    if (i === ccur) return; ccur = i;
+    [...cg.children].forEach((r, n) => r.classList.toggle("cur", n === i));
+    segs.forEach((b, n) => b.classList.toggle("on", n <= i));
+    cnc.textContent = pad2(i + 1);
+  };
+  const deckIdx = () => {
+    const rows = cg.children, pl = parseFloat(getComputedStyle(cg).paddingLeft) || 0;
+    if (cg.scrollWidth <= cg.clientWidth + 2) return 0;
+    if (cg.scrollLeft + cg.clientWidth >= cg.scrollWidth - 4) return rows.length - 1;
+    let best = 0, bd = Infinity;
+    for (let n = 0; n < rows.length; n++) { const d = Math.abs(rows[n].offsetLeft - pl - cg.scrollLeft); if (d < bd) { bd = d; best = n; } }
+    return best;
+  };
+  setCur(0);
+  cg.addEventListener("scroll", () => setCur(deckIdx()), { passive: true });
+  cnav.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    const r = cg.children[+b.dataset.go], pl = parseFloat(getComputedStyle(cg).paddingLeft) || 0;
+    cg.scrollTo({ left: r.offsetLeft - pl, behavior: reduce ? "auto" : "smooth" });
+  });
+
+  /* Floating preview: follows the cursor with a little lag and tilt, crossfades between screenshots */
+  const cprev = document.createElement("div");
+  cprev.className = "cprev"; cprev.setAttribute("aria-hidden", "true");
+  cprev.innerHTML = CASES.map(c => `<div class="cpi">${shot(c)}</div>`).join("");
+  document.body.appendChild(cprev);
+  const cpis = [...cprev.children], fineMq = window.matchMedia("(hover:hover) and (pointer:fine) and (min-width:901px)");
+  let cmx = 0, cmy = 0, cpx = 0, cpy = 0, crot = 0, cshown = -1, craf = 0, cRow = null;
+  const cTick = () => {
+    const w = cprev.offsetWidth, h = cprev.offsetHeight;
+    const rr = cRow ? cRow.getBoundingClientRect() : { top: cmy, bottom: cmy };
+    const gx = Math.min(Math.max(cmx - w / 2, 16), window.innerWidth - w - 16);
+    const gy = rr.top - h - 14 >= 12 ? rr.top - h - 14 : rr.bottom + 14;
+    const k = reduce ? 1 : 0.16;
+    const dx = gx - cpx; cpx += dx * k; cpy += (gy - cpy) * k;
+    crot += (Math.max(-6, Math.min(6, dx * 0.03)) - crot) * 0.2;
+    cprev.style.transform = `translate3d(${cpx.toFixed(1)}px,${cpy.toFixed(1)}px,0) rotate(${reduce ? 0 : crot.toFixed(2)}deg)`;
+    craf = cshown > -1 || Math.abs(dx) > 0.5 ? requestAnimationFrame(cTick) : 0;
+  };
+  const cShow = i => {
+    if (i === cshown) return;
+    cRow = i > -1 ? cg.children[i] : null;
+    if (cshown < 0 && cRow) { const w = cprev.offsetWidth, h = cprev.offsetHeight, rr = cRow.getBoundingClientRect(); cpx = Math.min(Math.max(cmx - w / 2, 16), window.innerWidth - w - 16); cpy = rr.top - h - 14 >= 12 ? rr.top - h - 14 : rr.bottom + 14; }
+    cshown = i;
+    cpis.forEach((el, n) => el.classList.toggle("on", n === i));
+    cprev.classList.toggle("on", i > -1);
+    if (!craf) craf = requestAnimationFrame(cTick);
+  };
+  const cAt = (x, y) => { const el = document.elementFromPoint(x, y), row = el && el.closest(".crow"); cShow(row && cg.contains(row) ? +row.dataset.cs : -1); };
+  cg.addEventListener("pointermove", e => { if (!fineMq.matches || e.pointerType !== "mouse") return; cmx = e.clientX; cmy = e.clientY; cAt(cmx, cmy); });
+  cg.addEventListener("pointerleave", () => cShow(-1));
+  window.addEventListener("scroll", () => { if (cshown > -1) cAt(cmx, cmy); }, { passive: true });
 
   /* section bodies hold my own fixed markup (bold labels), so they are inserted as written */
   const openCase = i => {
@@ -670,7 +787,7 @@ body.lock{overflow:hidden}
     sh.querySelector(".x").addEventListener("click", close);
     sh.querySelector(".x").focus();
   };
-  cg.addEventListener("click", e => { const b = e.target.closest("[data-cs]"); if (b) openCase(+b.dataset.cs); });
+  cg.addEventListener("click", e => { const b = e.target.closest("[data-cs]"); if (b) { cShow(-1); openCase(+b.dataset.cs); } });
 
   /* ===== Toolkit ===== */
   document.getElementById("kit").innerHTML = KIT.map(([h, items]) =>
