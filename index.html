@@ -3,7 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harshit Shroff Portfolio</title>
+<title>Harshit Shroff | Product and Strategy, Mumbai</title>
+<meta name="description" content="Harshit Shroff builds products that people actually use. PeopleOS cut onboarding from 80 minutes to 10 for all 170 employees at Faclon Labs, and PM Toolkit is four local AI tools for product managers. Available immediately.">
+<link rel="canonical" href="https://harshitshr.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harshitshr.github.io/portfolio/">
+<meta property="og:title" content="Harshit Shroff | Product and Strategy, Mumbai">
+<meta property="og:description" content="Harshit Shroff builds products that people actually use. PeopleOS cut onboarding from 80 minutes to 10 for all 170 employees at Faclon Labs, and PM Toolkit is four local AI tools for product managers. Available immediately.">
+<meta property="og:image" content="https://harshitshr.github.io/portfolio/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harshit Shroff: Turning messy problems into products people actually use.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harshit Shroff | Product and Strategy, Mumbai">
+<meta name="twitter:description" content="Harshit Shroff builds products that people actually use. PeopleOS cut onboarding from 80 minutes to 10 for all 170 employees at Faclon Labs, and PM Toolkit is four local AI tools for product managers. Available immediately.">
+<meta name="twitter:image" content="https://harshitshr.github.io/portfolio/img/og-cover.png">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -165,6 +180,7 @@ p{margin:0 0 14px}
 .ktool span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ktool i{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .3s,transform .4s cubic-bezier(.16,1,.3,1)}
 .ktool img{width:20px;height:20px;display:block}
+.ktool small{display:block;font-size:12.5px;line-height:1.3;color:var(--mute)}
 .ktool:hover i{background:rgba(255,255,255,.11);transform:translateY(-2px)}
 .ksk{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--mute)}
 .kgrid .ktile:nth-child(1){grid-column:1/6}.kgrid .ktile:nth-child(2){grid-column:6/13}.kgrid .ktile:nth-child(3){grid-column:1/8}.kgrid .ktile:nth-child(4){grid-column:8/13}
@@ -279,6 +295,8 @@ p{margin:0 0 14px}
 .lk:hover{border-color:var(--acc)}
 .lk:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .lk.off{cursor:default;opacity:.6}
+.lkacts{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}.lkacts a{text-decoration:none}.lkacts a:hover{text-decoration:underline}.lkacts a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.avail{margin:-4px 0 18px}.avail .cstate{display:inline-block;margin:0;font-size:15px}
 .lk.off:hover{border-color:var(--line)}
 .talk h2{font-size:clamp(44px,8vw,96px);font-weight:200;letter-spacing:-.045em}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
@@ -287,8 +305,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #bg{transition:opacity .9s ease}
 body.xon #bg,body.jon #bg{opacity:0}
 .xpin .lede{margin-bottom:6px}
-.xv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:repeat(4,auto);column-gap:clamp(12px,2vw,32px);align-content:center}
-.xstage{grid-column:2;grid-row:1/5;position:relative;height:min(62vh,620px);min-height:380px}
+.xv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto repeat(4,auto);column-gap:clamp(12px,2vw,32px);align-content:center}
+.xstage{grid-column:2;grid-row:1/6;position:relative;height:min(62vh,620px);min-height:380px}
 .xstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .xfig,.xcue{position:absolute;font:500 11px/1.4 "Inter Tight",Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .6s ease}
 .xfig{left:0;top:4px;opacity:0}
@@ -313,7 +331,11 @@ body.xon #bg,body.jon #bg{opacity:0}
 .xv .part:focus-visible{opacity:1;transform:none;outline:2px solid var(--acc);outline-offset:4px}
 .xv .p0,.xv .p1,.xv .p2,.xv .p3{grid-column:1;flex-direction:row-reverse;text-align:right}
 .xv .p4,.xv .p5,.xv .p6,.xv .p7{grid-column:3}
-.xv .p0,.xv .p4{grid-row:1}.xv .p1,.xv .p5{grid-row:2}.xv .p2,.xv .p6{grid-row:3}.xv .p3,.xv .p7{grid-row:4}
+.xv .p0,.xv .p4{grid-row:2}.xv .p1,.xv .p5{grid-row:3}.xv .p2,.xv .p6{grid-row:4}.xv .p3,.xv .p7{grid-row:5}
+.xgh{position:relative;z-index:2;margin:0;padding:0 2px 10px;font:500 15px/1.3 "Inter Tight",Inter,sans-serif;color:var(--ink);align-self:end}
+.xgh span{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--mute)}
+.xgh.g0{grid-column:1;grid-row:1;text-align:right}.xgh.g1{grid-column:3;grid-row:1;color:var(--acc)}
+.xv .part.grp{border-top-color:rgba(79,107,237,.45)}
 .part .no{flex:none;font:500 12.5px/1.6 "Inter Tight",Inter,sans-serif;letter-spacing:.1em;color:var(--mute);padding-top:3px;transition:color .3s}
 .part .pt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
 .xv .p0 .pt,.xv .p1 .pt,.xv .p2 .pt,.xv .p3 .pt{align-items:flex-end}
@@ -325,7 +347,7 @@ body.xon #bg,body.jon #bg{opacity:0}
 .xv.nogl{grid-template-columns:minmax(0,1fr) 0 minmax(0,1fr)}
 .xv.nogl .xstage,.xv.nogl .xlines{display:none}
 @media(min-width:901px) and (min-height:640px){.xsec:not(.still){height:190vh;padding-block:0}.xsec:not(.still) .xpin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}}
-@media(max-width:900px){.xv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.xstage{grid-column:1/-1;grid-row:auto;height:min(96vw,460px);min-height:0;margin-bottom:10px}.xv .part{grid-column:auto!important;grid-row:auto!important;flex-direction:column!important;text-align:left!important;gap:6px;opacity:1;transform:none;padding:14px 0 12px}.xv .part .pt{align-items:flex-start!important}.part .org{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.xlines .nm{display:block}.xv.nogl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.xv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.xstage{grid-column:1/-1;grid-row:auto;height:min(96vw,460px);min-height:0;margin-bottom:10px}.xv .part{grid-column:auto!important;grid-row:auto!important;flex-direction:column!important;text-align:left!important;gap:6px;opacity:1;transform:none;padding:14px 0 12px}.xv .part .pt{align-items:flex-start!important}.part .org{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.xlines .nm{display:block}.xv.nogl{grid-template-columns:repeat(2,minmax(0,1fr))}.xgh,.xgh.g0,.xgh.g1{grid-column:1/-1;grid-row:auto;text-align:left;padding:18px 0 8px}}
 /* Shared story tiles for Work, Education and Leadership; certificates use the same frame */
 .gt .gtile{padding:0;border-radius:24px;background:var(--card);border:1px solid var(--line);grid-column:span 4;text-align:left;cursor:pointer}
 .gt .gtile::before,.gt .gtile::after{display:none}
@@ -423,6 +445,9 @@ body.lock{overflow:hidden}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static}.side .empty{display:none}.rail,.stub,.tile::before,.tile::after{display:none}.panel{max-height:none;max-width:none;margin-top:1.25rem}}
 @media(max-width:700px){.about,.links{grid-template-columns:minmax(0,1fr)}.about .ph{max-width:260px}.shot{height:240px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv:not(.in){opacity:1;transform:none}html{scroll-behavior:auto}}
+/* Static copy of the content for crawlers and readers without JavaScript; the script replaces it */
+html.js .static{display:none}
+.static article{margin:0 0 28px}.static h3{margin:28px 0 10px}.static h4{margin:14px 0 6px;font-size:17px}.static ul{padding-left:20px}.static a{color:var(--acc)}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -462,7 +487,7 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <h2 class="rv">My Journey</h2>
     <p class="lede rv">Each step built on the one before it. Pick a part to read its story.</p>
-    <div class="jbox" id="jbox"></div>
+    <div class="jbox" id="jbox"><!--s:jbox--><div class="static"><h3>Work</h3><article><h4>Business Strategy Analyst Intern</h4><p>Faclon Labs, CEO's Office, Aug 2026 to Nov 2026</p><p><b>Built PeopleOS, now used by all 170 employees</b></p><p>I joined the CEO's Office at Faclon Labs as a business strategy analyst. The job started with owning the central P&amp;L application, which meant being the single point of contact for 13 teams and their project managers. It turned into building internal products: I took an onboarding idea from a rough demo to PeopleOS, a platform now used by all 170 employees, and designed an anonymous grievance portal for leadership.</p><ul><li>Owned the central P&amp;L application across 13 teams: defined the data intake process, kept the tracker and chased submissions until the data was decision ready.</li><li>Improved the application from my own analysis of where teams got stuck, cleaning data at source.</li><li>Built PeopleOS end to end as sole owner: live for all 170 employees, onboarding cut from 80 minutes to 10.</li><li>Scoped Integrity Portal unprompted and pitched it to the founders.</li><li>Ran competitor and market analysis across industrial IoT and AI players.</li></ul></article><article><h4>Business Strategy &amp; Consulting Intern</h4><p>R.V. Desai Design, MEPF &amp; PMC, Apr 2025 to Feb 2026</p><p><b>Cloud workflows cut delivery cycles by around 40%</b></p><p>My first stint in project consulting, as assistant consultant and assistant project manager on two residential projects. I ran requirements with clients, turned them into proposals, decks and BOQs, and kept deliverables on track against fixed client dates. Spotting that local systems were slowing delivery, I moved the team to cloud based workflows. I also built the firm's first website.</p><ul><li>Ran client requirements gathering across weekly meetings and site visits, producing the proposals, decks and BOQs that won work.</li><li>Cloud based workflows cut rework and delivery cycles by around 40%, from 7 to 8 days down to 4 to 5.</li><li>Tracked deliverables against fixed client dates, chasing consultants and vendors to prevent slippage.</li><li>Built the firm's first website end to end (rvdesai.in).</li></ul></article><article><h4>Business Consultant</h4><p>Ayurveda and Beyond, Freelance, May 2025 to Sep 2025</p><p><b>Shaped the launch: services, segments and pricing</b></p><p>A freelance engagement helping a new Ayurveda clinic get off the ground. I worked on the practical side of opening, from vendor negotiations to setup requirements, and on the business side: which services to offer, how to price them, and how to stand out from nearby competitors.</p><ul><li>Coordinated vendor negotiations and implementation requirements for the launch.</li><li>Built the market entry strategy, service portfolio, segmentation and pricing from competitor and customer analysis.</li></ul></article><h3>Leadership</h3><article><h4>Chairperson</h4><p>Computer Society of India, SFIT, Jun 2023 to May 2024</p><p><b>Led 35+ people, participation up 50%</b></p><p>As Chairperson I led a team of more than 35 people and delivered four large events for over 500 participants. Participation went up by half that year, and I negotiated sponsorships that covered most of our costs.</p><ul><li>35+ member team, 4+ events, 500+ participants.</li><li>Participation up 50%.</li><li>INR 40,000 in sponsorships, covering 70% of event costs.</li></ul></article><article><h4>Public Relations Head</h4><p>Computer Society of India, SFIT, Jun 2022 to May 2023</p><p><b>Event outreach up 40%, turnout up 35%</b></p><p>My first leadership role. I ran a nine member marketing team and focused our campaigns on the students most likely to show up, which grew both reach and turnout.</p><ul><li>Led a 9 member marketing team.</li><li>Event outreach up 40%, turnout up 35%.</li></ul></article><h3>Education</h3><article><h4>Bachelor of Engineering</h4><p>St. Francis Institute of Technology, 2021 to 2025</p><p><b>Two A+ academic projects, QuickShop Local and FoodWala</b></p><p>Four years of Information Technology at SFIT, where I spent as much time running the Computer Society chapter as I did in the lab. My two big academic projects, QuickShop Local and FoodWala, both earned A+ grades and were my first taste of building products around user research.</p><ul><li>QuickShop Local, hyperlocal commerce platform (A+).</li><li>FoodWala, vendor digitisation website (A+).</li><li>Chairperson and earlier PR Head of CSI SFIT.</li></ul></article></div><!--/s:jbox--></div>
   </div>
 </section>
 
@@ -470,8 +495,8 @@ body.lock{overflow:hidden}
   <div class="xpin">
     <div class="wrap">
       <h2 class="rv">Things I've Built</h2>
-      <p class="lede rv">Eight parts, one way of building. Pick a part to see what it does and open it.</p>
-      <div class="xbox" data-list="built" data-mode="explode"></div>
+      <p class="lede rv">Eight parts, one way of building: four standalone builds, plus the four tools that make up PM Toolkit. Pick a part to see what it does and open it.</p>
+      <div class="xbox" data-list="built" data-mode="explode"><!--s:built--><div class="static"><h3>Standalone builds</h3><article><h4>PeopleOS</h4><p>Employee lifecycle and performance platform. Faclon Labs, 2026. Status: Live, 170 users.</p><p>PeopleOS started as an agentic onboarding demo linked to Faclon Academy courses. I turned a requirements document into a working product with AI assisted development, added performance evaluation, and rolled it out to the whole company.</p><ul><li>Onboarding cut from 1 hour 20 minutes to 10 minutes.</li><li>Offboarding went from a 2 to 3 day manual sequence to one click that finishes in 5 to 10 minutes.</li><li>Full lifecycle in v1: agentic onboarding, 1:1s, quarterly reviews, training rollout and offboarding, across five roles.</li><li>100% adoption across 170 users in under three months, with no mandate.</li></ul><p><a href="https://hrms.faclon.com/login">Open live app (Faclon login)</a></p></article><article><h4>Integrity Portal</h4><p>Anonymous grievance and whistleblower system. Faclon Labs, 2026. Status: Pitched to leadership.</p><p>Employees need a safe way to raise problems, but full anonymity invites spam and false complaints. I designed a portal where each employee gets a monthly blind signature token, so the system can confirm a report comes from a current employee without ever knowing which one.</p><ul><li>Roles for Employee, HR, CEO and Co Founder.</li><li>Complaints about the CEO route to the Co Founder.</li><li>Blind signature tokens for anonymity with spam control.</li></ul><p><a href="https://claude.ai/artifact/9nMemK8eZ2BP3SpvbVFcno">Open prototype</a></p></article><article><h4>RVD Central</h4><p>Operations platform for R.V. Desai Design. Independent build, Nov 2026. Status: Under leadership review.</p><p>Having run client requirements, costings and BOQs at R.V. Desai myself, I knew how much of the firm's delivery lived in spreadsheets and documents. RVD Central brings P&amp;L tracking, bill of quantities generation and proposal generation into one platform. I scoped it from that first hand knowledge and am building it solo with AI assisted development.</p><ul><li>P&amp;L tracking for every project in one place.</li><li>Generates bills of quantities.</li><li>Generates client proposals.</li><li>Replaces a spreadsheet and document based process.</li></ul></article><article><h4>R.V. Desai Design website</h4><p>Company website. R.V. Desai Design, 2025. Status: Live.</p><p>The firm had no web presence. I pitched a website as a way to build brand recognition with clients, then built it and looked after it.</p><ul><li>My own idea, pitched to the founder.</li><li>Built and owned end to end.</li></ul><p><a href="https://www.rvdesai.in/">Visit rvdesai.in</a></p></article><h3>PM Toolkit</h3><article><h4>Spec Agent</h4><p>Multi agent PRD generator. PM Toolkit, Dec 2026. Status: PM Toolkit, on GitHub.</p><p>Spec Agent is the first tool in PM Toolkit, my Windows app of four AI tools for the hard parts of product management. It runs on a free model on your own computer, and one rule runs through every tool: code checks the facts and AI only judges, so no agent grades its own work. Here, you paste call notes, emails or requests, and a team of agents turns them into a PRD you can trust.</p><ul><li>A discovery agent asks questions first and pushes back on vague answers.</li><li>A writer agent drafts the PRD, and every requirement quotes the sentence it came from.</li><li>Code checks sources, goals, scope and risks, while a separate critic agent judges clarity. Drafts are rewritten only while the score improves.</li><li>A planner agent writes Jira ready stories with acceptance criteria, exported as PDF, Word and CSV.</li></ul><p><a href="https://github.com/HARSHITSHR/Spec-Agent-by-Harshit-SHroff---An-Agentic-PRD-Generator">View on GitHub</a></p></article><article><h4>Stakeholder Simulator</h4><p>AI practice for hard PM conversations. PM Toolkit, Dec 2026. Status: PM Toolkit, on GitHub.</p><p>Stakeholder Simulator is the second tool in PM Toolkit, my offline app of four AI tools for product managers. Hard stakeholder conversations are where junior PMs struggle most, and there's nowhere to practise them. You negotiate with three AI stakeholders, each hiding a constraint you only uncover by asking good questions and keeping their trust. Words matter: a hurtful message costs trust until you repair it.</p><ul><li>Three modes: six hand written scenarios, AI generated tests, or your own real situation.</li><li>A designer agent writes each test, and a separate reviewer agent checks it is fair and solvable.</li><li>Trust, sentiment and discoveries are tracked in code, and a variety engine keeps tests from repeating a pattern you could game.</li><li>The debrief scores six areas, from discovery to tone, and rewrites what stung.</li></ul><p><a href="https://github.com/HARSHITSHR/stakeholder-simulator">View on GitHub</a></p></article><article><h4>Launch Readiness</h4><p>Go or no go audit for vibecoded apps. PM Toolkit, Dec 2026. Status: PM Toolkit, on GitHub.</p><p>Launch Readiness is the third tool in PM Toolkit, my offline app of four AI tools for product managers. Apps built with AI tools reach users fast, and the same gaps ship with them: leaked keys, open database tables, no backups, no rollback plan. Launch Readiness checks the real product and gives a verdict a PM can defend.</p><ul><li>A code scan with fixed rules finds exposed secret keys, tables without row level security, misspelled packages and test accounts.</li><li>An AI code review checks the riskiest files, and every finding must quote a real line of code to count.</li><li>A live check and a bug tester crawl up to 15 pages for security headers, exposed files, page errors, broken links and phone layout problems.</li><li>A premortem panel of up to 8 reviewer agents imagines the launch failed. Rules in code, not AI, make the call: any critical failure means no go.</li></ul><p><a href="https://github.com/HARSHITSHR/Launch-Readiness">View on GitHub</a></p></article><article><h4>Decision Memory</h4><p>Searchable log of product decisions. PM Toolkit, Dec 2026. Status: PM Toolkit, on GitHub.</p><p>Decision Memory is the fourth tool in PM Toolkit, my offline app of four AI tools for product managers. Teams forget why they decided things, and decisions quietly get reversed. You add meeting notes, emails or chats, and Decision Memory keeps the full history with sources.</p><ul><li>An extractor agent finds each decision, its owner and its reason, plus open questions and action items.</li><li>Code verifies every quote, merges repeated decisions and flags those with no reason written down.</li><li>A linker agent finds decisions that were later reversed or that conflict.</li><li>Ask questions like &quot;Why was bulk ordering moved?&quot; and get answers with citations. Any citation that isn't real is removed.</li></ul><p><a href="https://github.com/HARSHITSHR/Decision-Memory">View on GitHub</a></p></article></div><!--/s:built--></div>
     </div>
   </div>
 </section>
@@ -480,7 +505,7 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <h2 class="rv">Case Studies</h2>
     <p class="lede rv">How I took four products from a problem to a working build: the thinking, the trade offs and where each one stands.</p>
-    <div class="bento cgrid2" id="cgrid"></div>
+    <div class="bento cgrid2" id="cgrid"><!--s:cgrid--><div class="static"><article><h3>PeopleOS case study</h3><p>Case study, Faclon Labs. Live.</p><p><b>Taking HR from manual checklists to one platform every employee uses.</b></p><p>Onboarding a new hire at Faclon Labs took 1 hour 20 minutes of manual steps, and offboarding was a 2 to 3 day sequence of manual processes. I built PeopleOS to run the whole employee lifecycle in one place, and owned it from the first conversation to company wide rollout.</p><ul><li>My role: Sole owner: scoping, requirements, build, launch</li><li>Users: Five roles, from HR and leaders to every employee</li><li>Status: Live, 170 users</li><li>Built with: AI assisted development</li></ul><h4>The problem</h4><p>Every new hire and every exit meant HR working through long manual sequences by hand. Onboarding alone took 1 hour 20 minutes per person, and offboarding stretched over 2 to 3 days.</p><h4>What I did</h4><ul><li><b>Scoped it with the people who feel the pain:</b> worked with HR and team leads to map the lifecycle.</li><li><b>Wrote it down before building:</b> requirements and acceptance criteria for each workflow.</li><li><b>Built it myself</b> with AI assisted development, starting from an agentic onboarding demo linked to Faclon Academy courses.</li><li><b>Tested with the people using it:</b> ran dry runs as user acceptance testing and fixed the paths where people stalled.</li></ul><h4>Key decisions</h4><ul><li><b>Ship the full lifecycle in v1:</b> agentic onboarding, 1:1s, quarterly reviews, training rollout and offboarding.</li><li><b>Role based access across five roles,</b> so HR, leaders, managers and employees each see what they need.</li><li><b>Earn adoption, don't mandate it:</b> the dry runs were about removing friction so people chose to use it.</li></ul><h4>Where it stands</h4><ul><li>1 h 20 min to 10 min: new hire onboarding</li><li>2 to 3 days to 5 to 10 min: offboarding, now one click</li><li>100%: adoption across 170 users in under three months</li></ul><p><a href="https://hrms.faclon.com/login">Open live app (Faclon login)</a></p></article><article><h3>Integrity Portal case study</h3><p>Case study, Faclon Labs. Prototype, pitched to leadership.</p><p><b>Anonymous reporting that stays anonymous, without inviting spam.</b></p><p>Employees need a safe way to raise concerns, including concerns about leadership. The hard part is trust: full anonymity invites spam and false complaints, while a normal login makes reporters traceable. I spotted the gap unprompted, designed a way around that trade off and pitched it to the founders.</p><ul><li>My role: Identified, scoped, designed and prototyped</li><li>Users: Employees, HR, CEO, Co Founder</li><li>Status: Pitched to CEO and Co Founder</li><li>Timeline: Oct 2026</li></ul><h4>The problem</h4><p>A reporting channel only works if people trust it. If the system knows who filed a complaint, people say nothing. If it knows nothing, anyone can flood it. I needed to prove a complaint came from a current employee without recording which one.</p><h4>How it works</h4><ul><li><b>Blind signature tokens:</b> every employee receives 3 blind signed tokens on the 1st of each month. A complaint is filed with a token instead of a login, so the server can confirm it came from a current employee but not which one.</li><li><b>Spam control built in:</b> a limited number of tokens per month keeps volume honest.</li><li><b>Separate views per role:</b> employees file and track complaints; HR sees complaint text and team only; the CEO sees aggregated trends with no identity; the Co Founder handles escalations about the CEO.</li></ul><h4>Key decisions</h4><ul><li><b>Complaints about the CEO route to the Co Founder,</b> so no one reviews a complaint about themselves.</li><li><b>Small teams are protected:</b> teams under 5 people show as department only, so a team name can't give a reporter away.</li><li><b>Every view is logged</b> in an access log that can be audited outside HR.</li></ul><h4>Where it stands</h4><ul><li>Prototype: built and working, across all four roles</li><li>Pitched: to the CEO and Co Founder</li><li>Next: awaiting leadership approval</li></ul><p><a href="https://claude.ai/artifact/9nMemK8eZ2BP3SpvbVFcno">Open prototype</a></p></article><article><h3>PM Toolkit case study</h3><p>Case study, Independent build. Source on GitHub.</p><p><b>Four AI tools for the hard parts of product management, private and offline on your own computer.</b></p><p>Writing specs, handling stakeholders, deciding whether to launch and remembering why decisions were made are the hard parts of product management, and junior PMs rarely get to practise them safely. I built PM Toolkit: four AI tools in one Windows app, running on a free open model on your own computer, so nothing costs money and nothing leaves the machine.</p><ul><li>My role: Solo builder: problem, PRDs, design, build and testing</li><li>Model: Qwen 2.5 7B or 14B via Ollama</li><li>Platform: Windows desktop app (Electron)</li><li>Status: Working, source on GitHub</li></ul><h4>The problem</h4><p>AI can draft a PRD or a risk list in seconds, but small models make things up and grade their own work generously. Most AI tools also need paid API keys and send company notes to the cloud. I wanted tools a PM could trust, use for free and run on a laptop.</p><h4>What I built</h4><ul><li><b>Spec Agent:</b> asks questions first, drafts the PRD with every requirement quoting its source, then code checks and a separate critic agent score each draft before it writes Jira ready stories.</li><li><b>Stakeholder Simulator:</b> three AI stakeholders with hidden constraints, tone and sentiment that cost trust, and AI generated tests that a reviewer agent checks for fairness.</li><li><b>Launch Readiness:</b> audits a vibecoded app's code and live site against a 26 point checklist, runs a bug tester, asks the PM for proof of the rest and runs a premortem panel of AI reviewers.</li><li><b>Decision Memory:</b> turns meeting notes into a decision log, flags reversals and decisions with no reason recorded, and answers questions with cited sources.</li></ul><h4>Key decisions</h4><ul><li><b>Code checks facts, AI only judges:</b> anything a rule can check is checked in code, not by the model.</li><li><b>Agents never grade their own work:</b> writers, reviewers and the Chair are separate agents.</li><li><b>Every quote is verified:</b> a claim whose quote is not found in the source is not counted.</li><li><b>Verdicts by rule:</b> in Launch Readiness, any failed critical item means no go, whatever the AI says.</li><li><b>Local and free by design:</b> no API key, no cost, nothing leaves the machine.</li><li><b>PRD first, then build:</b> I wrote a short PRD for each tool and tested every flow end to end with a mock model.</li></ul><h4>Where it stands</h4><ul><li>4 tools: working end to end in one app</li><li>26 point: launch readiness checklist with evidence</li><li>Zero: API cost, nothing leaves the machine</li></ul><p><a href="https://github.com/HARSHITSHR/PM-Toolkit-ByHarshit">View PM Toolkit on GitHub</a></p></article><article><h3>RVD Central case study</h3><p>Case study, R.V. Desai Design. In review.</p><p><b>Bringing a consultancy's P&amp;L, BOQs and proposals into one platform.</b></p><p>At R.V. Desai Design, P&amp;L tracking, bills of quantities and proposals ran on spreadsheets and documents. Having done that work there myself, I scoped a single operations platform for the firm and am building it with AI assisted development.</p><ul><li>My role: Solo builder</li><li>For: R.V. Desai Design, MEPF and PMC</li><li>Status: Under leadership review</li><li>Timeline: Nov 2026 to present</li></ul><h4>The problem</h4><p>Running projects meant keeping P&amp;L, BOQs and proposals across separate spreadsheets and documents, with the same information entered more than once.</p><h4>Why I could scope it</h4><p>I had run client requirements, costings and BOQs at the firm during my internship, so I knew the delivery workflow first hand: where the numbers come from and where the time goes.</p><h4>What it does</h4><ul><li><b>P&L tracking</b> for every project in one place.</li><li><b>Generates bills of quantities</b> from the project scope.</li><li><b>Generates client proposals</b> from the same data.</li></ul><h4>Where it stands</h4><ul><li>In review: with the firm's leadership</li></ul></article></div><!--/s:cgrid--></div>
   </div>
 </section>
 
@@ -488,14 +513,14 @@ body.lock{overflow:hidden}
   <div class="wrap rv">
     <h2>My Toolkit</h2>
     <p class="lede">The tools I use at each step, from finding the problem to shipping and measuring the result.</p>
-    <div class="bento kgrid" id="kit"></div>
+    <div class="bento kgrid" id="kit"><!--s:kit--><div class="static"><article><h3>Step 1: Discover</h3><p>Find the problem worth solving.</p><ul><li>Google Forms</li></ul><p>Problem discovery, User research and surveys, Competitive analysis, Pricing strategy</p></article><article><h3>Step 2: Define &amp; plan</h3><p>Turn it into a plan everyone agrees on.</p><ul><li>Notion</li><li>JIRA</li><li>ClickUp</li><li>Zoho</li></ul><p>PRDs and requirements, Project planning, Stakeholder management, Launch readiness reviews</p></article><article><h3>Step 3: Design &amp; build</h3><p>Prototype and build the first version myself, with AI.</p><ul><li>Figma</li><li>Claude</li><li>Claude Code</li><li>Cursor</li><li>Lovable</li><li>GitHub, used in PM Toolkit</li><li>Ollama, used in PM Toolkit</li><li>Electron, used in PM Toolkit</li></ul><p>Rapid prototyping, AI assisted development, Agentic workflows, Local LLMs, Multi agent AI design</p></article><article><h3>Step 4: Ship &amp; measure</h3><p>Roll it out and track what changed.</p><ul><li>Power BI</li><li>SQL</li><li>Advanced Excel</li><li>PowerPoint</li><li>Google Workspace</li></ul><p>P&amp;L tracking, Dashboards and reporting, Vendor coordination, Company wide rollouts</p></article></div><!--/s:kit--></div>
   </div>
 </section>
 
 <section class="band" id="certs">
   <div class="wrap">
     <h2 class="rv">Certifications</h2>
-    <div class="certs bento" id="certFeat"></div>
+    <div class="certs bento" id="certFeat"><!--s:certFeat--><div class="static"><article><h3>Foundations of Project Management</h3><p>Google, Coursera, Jul 2024</p><p>The first course in Google's project management program: what project managers actually do, the project life cycle, Waterfall and Agile approaches, and how company structure and culture shape a project.</p><p><a href="https://coursera.org/verify/FTK7SVTAJTTH">Verify on Coursera</a></p></article><article><h3>Operations Management (OM101.1x)</h3><p>IIM Bangalore, edX, Feb 2026</p><p>How organisations design and run the processes that deliver their products and services, from process flow and capacity to inventory and quality.</p><p><a href="https://courses.edx.org/certificates/baf140041bb54a27902425bf42641585">Verify on edX</a></p></article><article><h3>Project Initiation: Starting a Successful Project</h3><p>Google, Coursera, Sep 2024</p><p>Getting a project off to the right start: setting goals, scope and success criteria, mapping stakeholders, and writing the project charter.</p><p><a href="https://coursera.org/verify/1XJLF9XXDZQZ">Verify on Coursera</a></p></article><article><h3>Project Planning: Putting It All Together</h3><p>Google, Coursera, Nov 2024</p><p>Turning a project into a plan: schedules and milestones, budgets, procurement, risk management and a communication plan.</p><p><a href="https://coursera.org/verify/MVR67RPVMFG6">Verify on Coursera</a></p></article><article><h3>Business Foundations (BUS1x)</h3><p>University of British Columbia, edX, Feb 2026</p><p>An introduction to how businesses work, across strategy, marketing, operations and finance, from UBC's Sauder School of Business.</p><p><a href="https://courses.edx.org/certificates/4117949bdc114c5e958b98f4c4983b94">Verify on edX</a></p></article><article><h3>Consulting Foundations</h3><p>LinkedIn Learning, Apr 2025</p><p>The basics of consulting: understanding a client's problem, structuring it, and presenting recommendations that get acted on. PMI approved course worth 1.5 PDUs.</p><p><a href="https://www.linkedin.com/learning/certificates/526fd0bcac1dec696eefac10243f129fde225e7c39aa6f5b0ece60bdcead0b67">Verify on LinkedIn</a></p></article></div><!--/s:certFeat--></div>
     <div id="certOtherWrap" hidden>
       <p class="sublab" style="margin-top:4rem">Other certifications</p>
       <div class="certs bento" id="certOther"></div>
@@ -508,7 +533,8 @@ body.lock{overflow:hidden}
   <div class="wrap rv">
     <h2>Let's Connect</h2>
     <p class="lede" style="max-width:56ch">Whether it's a role, a project or an idea you want to bounce around, I'd love to hear from you.</p>
-    <div class="links" id="links"></div>
+    <p class="avail"><span class="cstate live">Available immediately</span></p>
+    <div class="links" id="links"><!--s:links--><div class="static"><ul><li>Email: <a href="mailto:shr.harshit29@gmail.com">shr.harshit29@gmail.com</a></li><li>Resume: <a href="resume.html">View my resume</a>, <a href="Harshit_Shroff_Resume.pdf">Download PDF</a></li><li>LinkedIn: <a href="https://www.linkedin.com/in/harshit-shroff29/">linkedin.com/in/harshit-shroff29</a></li><li>GitHub: <a href="https://github.com/HARSHITSHR">github.com/HARSHITSHR</a></li></ul></div><!--/s:links--></div>
   </div>
 </section>
 
@@ -559,36 +585,37 @@ body.lock{overflow:hidden}
         story: "Having run client requirements, costings and BOQs at R.V. Desai myself, I knew how much of the firm's delivery lived in spreadsheets and documents. RVD Central brings P&L tracking, bill of quantities generation and proposal generation into one platform. I scoped it from that first hand knowledge and am building it solo with AI assisted development.",
         points: ["P&L tracking for every project in one place.", "Generates bills of quantities.", "Generates client proposals.", "Replaces a spreadsheet and document based process."],
         link: null, photos: [] },
-      { status: ["live", "PM Toolkit, on GitHub"], title: "Spec Agent", org: "Multi agent PRD generator", when: "PM Toolkit, Dec 2026",
-        sum: "Turns messy notes into a sourced PRD and Jira stories.",
-        rows: [["What it is", "Agentic PRD generator"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Runs on", "Local model (Qwen 2.5 via Ollama), free and offline"]],
-        story: "Spec Agent is the first tool in PM Toolkit, my Windows app of four AI tools for the hard parts of product management. It runs on a free model on your own computer, and one rule runs through every tool: code checks the facts and AI only judges, so no agent grades its own work. Here, you paste call notes, emails or requests, and a team of agents turns them into a PRD you can trust.",
-        points: ["A discovery agent asks questions first and pushes back on vague answers.", "A writer agent drafts the PRD, and every requirement quotes the sentence it came from.", "Code checks sources, goals, scope and risks, while a separate critic agent judges clarity. Drafts are rewritten only while the score improves.", "A planner agent writes Jira ready stories with acceptance criteria, exported as PDF, Word and CSV."],
-        link: { href: "https://github.com/HARSHITSHR/Spec-Agent-by-Harshit-SHroff---An-Agentic-PRD-Generator", label: "View on GitHub" }, photos: ["img/proj-spec-agent.jpg"] },
-      { status: ["live", "PM Toolkit, on GitHub"], title: "Stakeholder Simulator", org: "AI practice for hard PM conversations", when: "PM Toolkit, Dec 2026",
-        sum: "A flight simulator for negotiating with stakeholders.",
-        rows: [["What it is", "Negotiation practice with AI stakeholders"], ["Part of", "PM Toolkit, also published on its own"], ["Runs on", "Local model via Ollama, Windows desktop app"]],
-        story: "Stakeholder Simulator is the second tool in PM Toolkit, my offline app of four AI tools for product managers. Hard stakeholder conversations are where junior PMs struggle most, and there's nowhere to practise them. You negotiate with three AI stakeholders, each hiding a constraint you only uncover by asking good questions and keeping their trust. Words matter: a hurtful message costs trust until you repair it.",
-        points: ["Three modes: six hand written scenarios, AI generated tests, or your own real situation.", "A designer agent writes each test, and a separate reviewer agent checks it is fair and solvable.", "Trust, sentiment and discoveries are tracked in code, and a variety engine keeps tests from repeating a pattern you could game.", "The debrief scores six areas, from discovery to tone, and rewrites what stung."],
-        link: { href: "https://github.com/HARSHITSHR/stakeholder-simulator", label: "View on GitHub" }, photos: [] },
-      { status: ["live", "PM Toolkit, on GitHub"], title: "Launch Readiness", org: "Go or no go audit for vibecoded apps", when: "PM Toolkit, Dec 2026",
-        sum: "Audits an app's code and live site, then decides go or no go.",
-        rows: [["What it is", "Launch readiness audit with a 26 point checklist"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Built for", "Next.js or React, Supabase and Vercel apps"]],
-        story: "Launch Readiness is the third tool in PM Toolkit, my offline app of four AI tools for product managers. Apps built with AI tools reach users fast, and the same gaps ship with them: leaked keys, open database tables, no backups, no rollback plan. Launch Readiness checks the real product and gives a verdict a PM can defend.",
-        points: ["A code scan with fixed rules finds exposed secret keys, tables without row level security, misspelled packages and test accounts.", "An AI code review checks the riskiest files, and every finding must quote a real line of code to count.", "A live check and a bug tester crawl up to 15 pages for security headers, exposed files, page errors, broken links and phone layout problems.", "A premortem panel of up to 8 reviewer agents imagines the launch failed. Rules in code, not AI, make the call: any critical failure means no go."],
-        link: { href: "https://github.com/HARSHITSHR/Launch-Readiness", label: "View on GitHub" }, photos: [] },
-      { status: ["live", "PM Toolkit, on GitHub"], title: "Decision Memory", org: "Searchable log of product decisions", when: "PM Toolkit, Dec 2026",
-        sum: "Every decision, who made it and why, across meetings.",
-        rows: [["What it is", "Decision log built from meeting notes"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Runs on", "Local model via Ollama, saved on your computer"]],
-        story: "Decision Memory is the fourth tool in PM Toolkit, my offline app of four AI tools for product managers. Teams forget why they decided things, and decisions quietly get reversed. You add meeting notes, emails or chats, and Decision Memory keeps the full history with sources.",
-        points: ["An extractor agent finds each decision, its owner and its reason, plus open questions and action items.", "Code verifies every quote, merges repeated decisions and flags those with no reason written down.", "A linker agent finds decisions that were later reversed or that conflict.", "Ask questions like \"Why was bulk ordering moved?\" and get answers with citations. Any citation that isn't real is removed."],
-        link: { href: "https://github.com/HARSHITSHR/Decision-Memory", label: "View on GitHub" }, photos: [] },
       { status: ["live", "Live"], title: "R.V. Desai Design website", org: "Company website", when: "R.V. Desai Design, 2025",
         sum: "A website I pitched, built and owned for the firm's brand.",
         rows: [["What it is", "Company website"], ["My role", "Pitched, built and owned it"]],
         story: "The firm had no web presence. I pitched a website as a way to build brand recognition with clients, then built it and looked after it.",
         points: ["My own idea, pitched to the founder.", "Built and owned end to end."],
-        link: { href: "https://www.rvdesai.in/", label: "Visit rvdesai.in" }, photos: ["img/proj-rvd-website.jpg"] }
+        link: { href: "https://www.rvdesai.in/", label: "Visit rvdesai.in" }, photos: ["img/proj-rvd-website.jpg"] },
+      { group: "PM Toolkit", status: ["live", "PM Toolkit, on GitHub"], title: "Spec Agent", org: "Multi agent PRD generator", when: "PM Toolkit, Dec 2026",
+        sum: "Turns messy notes into a sourced PRD and Jira stories.",
+        rows: [["What it is", "Agentic PRD generator"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Runs on", "Local model (Qwen 2.5 via Ollama), free and offline"]],
+        story: "Spec Agent is the first tool in PM Toolkit, my Windows app of four AI tools for the hard parts of product management. It runs on a free model on your own computer, and one rule runs through every tool: code checks the facts and AI only judges, so no agent grades its own work. Here, you paste call notes, emails or requests, and a team of agents turns them into a PRD you can trust.",
+        points: ["A discovery agent asks questions first and pushes back on vague answers.", "A writer agent drafts the PRD, and every requirement quotes the sentence it came from.", "Code checks sources, goals, scope and risks, while a separate critic agent judges clarity. Drafts are rewritten only while the score improves.", "A planner agent writes Jira ready stories with acceptance criteria, exported as PDF, Word and CSV."],
+        link: { href: "https://github.com/HARSHITSHR/Spec-Agent-by-Harshit-SHroff---An-Agentic-PRD-Generator", label: "View on GitHub" }, photos: ["img/proj-spec-agent.jpg"] },
+      { group: "PM Toolkit", status: ["live", "PM Toolkit, on GitHub"], title: "Stakeholder Simulator", org: "AI practice for hard PM conversations", when: "PM Toolkit, Dec 2026",
+        sum: "A flight simulator for negotiating with stakeholders.",
+        rows: [["What it is", "Negotiation practice with AI stakeholders"], ["Part of", "PM Toolkit, also published on its own"], ["Runs on", "Local model via Ollama, Windows desktop app"]],
+        story: "Stakeholder Simulator is the second tool in PM Toolkit, my offline app of four AI tools for product managers. Hard stakeholder conversations are where junior PMs struggle most, and there's nowhere to practise them. You negotiate with three AI stakeholders, each hiding a constraint you only uncover by asking good questions and keeping their trust. Words matter: a hurtful message costs trust until you repair it.",
+        points: ["Three modes: six hand written scenarios, AI generated tests, or your own real situation.", "A designer agent writes each test, and a separate reviewer agent checks it is fair and solvable.", "Trust, sentiment and discoveries are tracked in code, and a variety engine keeps tests from repeating a pattern you could game.", "The debrief scores six areas, from discovery to tone, and rewrites what stung."],
+        link: { href: "https://github.com/HARSHITSHR/stakeholder-simulator", label: "View on GitHub" }, photos: [] },
+      { group: "PM Toolkit", status: ["live", "PM Toolkit, on GitHub"], title: "Launch Readiness", org: "Go or no go audit for vibecoded apps", when: "PM Toolkit, Dec 2026",
+        sum: "Audits an app's code and live site, then decides go or no go.",
+        rows: [["What it is", "Launch readiness audit with a 26 point checklist"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Built for", "Next.js or React, Supabase and Vercel apps"]],
+        story: "Launch Readiness is the third tool in PM Toolkit, my offline app of four AI tools for product managers. Apps built with AI tools reach users fast, and the same gaps ship with them: leaked keys, open database tables, no backups, no rollback plan. Launch Readiness checks the real product and gives a verdict a PM can defend.",
+        points: ["A code scan with fixed rules finds exposed secret keys, tables without row level security, misspelled packages and test accounts.", "An AI code review checks the riskiest files, and every finding must quote a real line of code to count.", "A live check and a bug tester crawl up to 15 pages for security headers, exposed files, page errors, broken links and phone layout problems.", "A premortem panel of up to 8 reviewer agents imagines the launch failed. Rules in code, not AI, make the call: any critical failure means no go."],
+        link: { href: "https://github.com/HARSHITSHR/Launch-Readiness", label: "View on GitHub" }, photos: [] },
+      { group: "PM Toolkit", status: ["live", "PM Toolkit, on GitHub"], title: "Decision Memory", org: "Searchable log of product decisions", when: "PM Toolkit, Dec 2026",
+        sum: "Every decision, who made it and why, across meetings.",
+        rows: [["What it is", "Decision log built from meeting notes"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Runs on", "Local model via Ollama, saved on your computer"]],
+        story: "Decision Memory is the fourth tool in PM Toolkit, my offline app of four AI tools for product managers. Teams forget why they decided things, and decisions quietly get reversed. You add meeting notes, emails or chats, and Decision Memory keeps the full history with sources.",
+        points: ["An extractor agent finds each decision, its owner and its reason, plus open questions and action items.", "Code verifies every quote, merges repeated decisions and flags those with no reason written down.", "A linker agent finds decisions that were later reversed or that conflict.", "Ask questions like \"Why was bulk ordering moved?\" and get answers with citations. Any citation that isn't real is removed."],
+        link: { href: "https://github.com/HARSHITSHR/Decision-Memory", label: "View on GitHub" }, photos: [] }
+
     ],
     education: [
       { mono: "SFIT", logo: "img/sfit-logo.jpg", title: "Bachelor of Engineering", org: "St. Francis Institute of Technology", when: "2021 to 2025", res: "Two A+ academic projects, QuickShop Local and FoodWala",
@@ -613,13 +640,13 @@ body.lock{overflow:hidden}
 
   const KIT = [
     { stage: "Discover", line: "Find the problem worth solving.",
-      tools: [["Google Forms", "googleforms"], ["Typeform", "typeform"], ["Google Analytics", "googleanalytics"], ["FigJam", "figma"]],
+      tools: [["Google Forms", "googleforms"]],
       skills: ["Problem discovery", "User research and surveys", "Competitive analysis", "Pricing strategy"] },
     { stage: "Define & plan", line: "Turn it into a plan everyone agrees on.",
-      tools: [["Notion", "notion"], ["JIRA", "jira"], ["ClickUp", "clickup"], ["Asana", "asana"], ["Trello", "trello"], ["Zoho", "zoho"]],
+      tools: [["Notion", "notion"], ["JIRA", "jira"], ["ClickUp", "clickup"], ["Zoho", "zoho"]],
       skills: ["PRDs and requirements", "Project planning", "Stakeholder management", "Launch readiness reviews"] },
     { stage: "Design & build", line: "Prototype and build the first version myself, with AI.",
-      tools: [["Figma", "figma"], ["Claude", "claude"], ["Claude Code", "claude"], ["Cursor", "cursor"], ["Lovable", "lovable"], ["v0", "v0"], ["GitHub", "github"], ["Ollama", "ollama"]],
+      tools: [["Figma", "figma"], ["Claude", "claude"], ["Claude Code", "claude"], ["Cursor", "cursor"], ["Lovable", "lovable"], ["GitHub", "github", "PM Toolkit"], ["Ollama", "ollama", "PM Toolkit"], ["Electron", "electron", "PM Toolkit"]],
       skills: ["Rapid prototyping", "AI assisted development", "Agentic workflows", "Local LLMs", "Multi agent AI design"] },
     { stage: "Ship & measure", line: "Roll it out and track what changed.",
       tools: [["Power BI", "powerbi"], ["SQL", "sql"], ["Advanced Excel", "excel"], ["PowerPoint", "powerpoint"], ["Google Workspace", "google"]],
@@ -655,7 +682,7 @@ body.lock{overflow:hidden}
 
   const LINKS = [
     { label: "Email", sub: "shr.harshit29@gmail.com", copy: "shr.harshit29@gmail.com" },
-    { label: "Resume", sub: "View my resume", href: "resume.html" },
+    { label: "Resume", sub: "One page, A4", acts: [["View my resume", "resume.html"], ["Download PDF", "Harshit_Shroff_Resume.pdf", true]] },
     { label: "LinkedIn", sub: "linkedin.com/in/harshit-shroff29", href: "https://www.linkedin.com/in/harshit-shroff29/" },
     { label: "GitHub", sub: "github.com/HARSHITSHR", href: "https://github.com/HARSHITSHR" }
   ];
@@ -666,6 +693,9 @@ body.lock{overflow:hidden}
   const slot = (src, label) => src ? `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">` : `<div>${cam}Photo</div>`;
   const narrow = () => window.innerWidth <= 900;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Low end phones get a lighter 3D render: fewer pixels per frame */
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const MAXDPR = lowEnd ? 1 : window.innerWidth < 700 ? 1.5 : 2;
 
   document.getElementById("me").innerHTML = slot(PROFILE.photo, "Harshit Shroff");
   if (PROFILE.photo) document.getElementById("me").classList.add("cut");
@@ -673,7 +703,7 @@ body.lock{overflow:hidden}
   /* ===== Story sections: list left, sticky panel right ===== */
   for (const box of document.querySelectorAll("[data-list]")) {
     const key = box.dataset.list, items = DATA[key], mode = box.dataset.mode, grid = mode === "grid" || mode === "explode" || mode === "tiles";
-    if (mode === "explode") box.innerHTML = `<div class="list xv"><div class="xstage"><canvas aria-hidden="true"></canvas><div class="xfig" aria-hidden="true"><b>Fig. 1</b> Exploded view of ${items.length} parts</div><div class="xcue" aria-hidden="true">Scroll to take it apart</div></div><svg class="xlines" aria-hidden="true"></svg>${items.map((d, i) => `<button class="tile part p${i}" type="button" data-i="${i}" aria-expanded="false" style="--d:${i % 4 + (i > 3 ? 0.5 : 0)}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="pt"><span class="t">${esc(d.title)}</span><span class="org">${esc(d.org)}</span><span class="cstate ${d.status[0]}">${esc(d.status[1])}</span></span></button>`).join("")}</div>`;
+    if (mode === "explode") box.innerHTML = `<div class="list xv"><div class="xstage"><canvas aria-hidden="true"></canvas><div class="xfig" aria-hidden="true"><b>Fig. 1</b> Exploded view of ${items.length} parts</div><div class="xcue" aria-hidden="true">Scroll to take it apart</div></div><svg class="xlines" aria-hidden="true"></svg>${items.map((d, i) => (i === 0 || d.group !== items[i - 1].group ? `<p class="xgh g${d.group ? 1 : 0}">${d.group ? `${esc(d.group)}<span>${items.filter(x => x.group === d.group).length} tools in one app</span>` : `Standalone builds<span>${items.filter(x => !x.group).length} products and sites</span>`}</p>` : "") + `<button class="tile part p${i}${d.group ? " grp" : ""}" type="button" data-i="${i}" aria-expanded="false" style="--d:${i % 4 + (i > 3 ? 0.5 : 0)}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="pt"><span class="t">${esc(d.title)}</span><span class="org">${esc(d.org)}</span><span class="cstate ${d.status[0]}">${esc(d.status[1])}</span></span></button>`).join("")}</div>`;
     else if (mode === "tiles") box.innerHTML = `<div class="list bento gt n${items.length}">${items.map((d, i) => `<button class="tile gtile bt rv" type="button" data-i="${i}" data-deck aria-expanded="false"><span class="gph">${d.photos[0] ? `<img src="${esc(d.photos[0])}" alt="" loading="lazy">` : ""}<span class="glogo"><img src="${esc(d.logo)}" alt="${esc(d.org)} logo"></span></span><span class="gbd"><span class="gwhen">${esc(d.when)}</span><span class="cti">${esc(d.title)}</span><span class="ctg">${esc(d.org)}</span>${d.res ? `<span class="gres">${esc(d.res)}</span>` : ""}<span class="gmore">Read the story</span></span></button>`).join("")}</div>`;
     else box.innerHTML = `<div class="list"><div class="rail"></div><div class="stub"></div>${items.map((d, i) => {
       const head = d.status
@@ -877,7 +907,7 @@ body.lock{overflow:hidden}
 
   /* ===== Toolkit ===== */
   const kitEl = document.getElementById("kit");
-  kitEl.innerHTML = KIT.map((k, i) => `<article class="bt ktile${i === 2 ? " feat" : ""}" data-deck><div class="khd"><h3>${esc(k.stage)}</h3><span class="kstep">Step ${i + 1}</span></div><p class="kline">${esc(k.line)}</p><ul class="ktools" role="list">${k.tools.map(([n, f]) => `<li class="ktool"><i><img src="img/logos/${esc(f)}.svg" alt="" loading="lazy"></i><span>${esc(n)}</span></li>`).join("")}</ul><p class="ksk">${k.skills.map((x, n) => esc(n && /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(", ")}</p></article>`).join("");
+  kitEl.innerHTML = KIT.map((k, i) => `<article class="bt ktile${i === 2 ? " feat" : ""}" data-deck><div class="khd"><h3>${esc(k.stage)}</h3><span class="kstep">Step ${i + 1}</span></div><p class="kline">${esc(k.line)}</p><ul class="ktools" role="list">${k.tools.map(([n, f, p]) => `<li class="ktool"><i><img src="img/logos/${esc(f)}.svg" alt="${esc(n)} logo" loading="lazy" width="20" height="20"></i><span>${esc(n)}${p ? `<small>Used in ${esc(p)}</small>` : ""}</span></li>`).join("")}</ul><p class="ksk">${k.skills.map((x, n) => esc(n && /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(", ")}</p></article>`).join("");
   makeDeck(kitEl, KIT.map(k => k.stage));
 
   /* ===== Certifications ===== */
@@ -914,6 +944,7 @@ body.lock{overflow:hidden}
   /* ===== Links ===== */
   document.getElementById("links").innerHTML = LINKS.map((l, i) => {
     if (l.copy) return `<button class="lk" type="button" data-copy="${i}"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go" id="copyMsg">Copy</span></button>`;
+    if (l.acts) return `<div class="lk"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="lkacts">${l.acts.map(([t, u, dl]) => `<a class="go" href="${esc(u)}"${dl ? " download" : ` target="_blank" rel="noopener"`}>${esc(t)}</a>`).join("")}</span></div>`;
     if (!l.href) return `<div class="lk off"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Link to add</span></div>`;
     return `<a class="lk" href="${esc(l.href)}" target="_blank" rel="noopener"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Open</span></a>`;
   }).join("");
@@ -963,7 +994,7 @@ body.lock{overflow:hidden}
     let renderer = null;
     try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
     if (renderer) {
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAXDPR));
       const scene = new T.Scene();
       const camera = new T.PerspectiveCamera(45, 1, 0.1, 100);
       scene.add(new T.HemisphereLight(0xffffff, 0x222226, 0.55));
@@ -1021,7 +1052,7 @@ body.lock{overflow:hidden}
       };
       window.addEventListener("resize", resize); resize();
       let target = 0, cur = 0;
-      const rev = document.getElementById("reveal");
+      const rev = document.getElementById("reveal"), solidEl = document.querySelector(".solid");
       const onScroll = () => {
         const end = rev ? rev.offsetTop + rev.offsetHeight / 2 - window.innerHeight / 2 : window.innerHeight * 1.1;
         target = Math.max(0, Math.min(window.scrollY / Math.max(end, 1), 1));
@@ -1045,7 +1076,9 @@ body.lock{overflow:hidden}
         group.rotation.x = 0.35 * p + (reduce ? 0 : Math.sin(t * 0.4) * 0.04);
         group.position.y = 0;
         group.scale.setScalar(phone ? 0.85 : 1);
-        renderer.render(scene, camera);
+        /* skip drawing while the cube is hidden behind the page or faded out */
+        const hidden = solidEl.getBoundingClientRect().top <= 0 || document.body.classList.contains("xon") || document.body.classList.contains("jon");
+        if (!hidden) renderer.render(scene, camera);
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
@@ -1066,7 +1099,7 @@ body.lock{overflow:hidden}
     if (!xr) { xv.classList.add("nogl", "on"); xsec.classList.add("still"); }
     else {
       const T = THREE;
-      xr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      xr.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAXDPR));
       const scene = new T.Scene(), cam3 = new T.PerspectiveCamera(28, 1, 0.1, 100);
       scene.add(new T.HemisphereLight(0xffffff, 0x222226, 0.55));
       const key = new T.DirectionalLight(0xffffff, 0.85); key.position.set(4, 7, 6); scene.add(key);
@@ -1279,7 +1312,7 @@ body.lock{overflow:hidden}
     if (!jr) jv.classList.add("nogl");
     else {
       const T = THREE;
-      jr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      jr.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAXDPR));
       const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, 0.1, 100);
       scene.add(new T.HemisphereLight(0xffffff, 0x222226, 0.55));
       const key = new T.DirectionalLight(0xffffff, 0.85); key.position.set(4, 7, 6); scene.add(key);
