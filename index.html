@@ -212,6 +212,13 @@ p{margin:0 0 14px}
 .cssheet .x:focus-visible{outline:2px solid var(--acc)}
 .cshero{height:300px;overflow:hidden;border-bottom:1px solid var(--line)}
 .cshero img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.ctools{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1px;background:rgba(255,255,255,.08)}
+.ctools div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:clamp(12px,2vw,22px);background:#111114}
+.ctools b{font:500 clamp(14px,1.6vw,19px)/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;color:#f2f2f4}
+.ctools span{font-size:clamp(11.5px,1.1vw,13.5px);line-height:1.4;color:var(--mute)}
+.cth .ctools b{font-size:14px}
+.cth .ctools span{font-size:11.5px}
+.cth .ctools div{padding:12px}
 .csb{padding:clamp(22px,4vw,48px);max-width:760px}
 .csb .ck{font-size:14px;color:var(--acc);font-weight:600}
 .csb h3{font-size:clamp(30px,4vw,44px);font-weight:300;letter-spacing:-.03em;margin:8px 0 10px}
@@ -552,36 +559,36 @@ body.lock{overflow:hidden}
         story: "Having run client requirements, costings and BOQs at R.V. Desai myself, I knew how much of the firm's delivery lived in spreadsheets and documents. RVD Central brings P&L tracking, bill of quantities generation and proposal generation into one platform. I scoped it from that first hand knowledge and am building it solo with AI assisted development.",
         points: ["P&L tracking for every project in one place.", "Generates bills of quantities.", "Generates client proposals.", "Replaces a spreadsheet and document based process."],
         link: null, photos: [] },
-      { status: ["live", "On GitHub"], title: "PM Toolkit", org: "Four AI tools for product managers", when: "Independent build, Dec 2026",
-        sum: "Specs, hard conversations, launch checks and decisions, on a free local model.",
-        rows: [["What it is", "Windows desktop app with four multi agent tools"], ["Runs on", "Local model (Qwen 2.5 via Ollama), free and offline"], ["Tools", "Spec Agent, Stakeholder Simulator, Launch Readiness, Decision Memory"]],
-        story: "Junior PMs have no safe place to practise the hard parts of the job, and most AI tools cost money and send company data to the cloud. PM Toolkit runs four AI tools on a free model on your own computer. One rule runs through all of them: code checks the facts and AI only judges what needs judgement, so agents never grade their own work.",
-        points: ["Spec Agent: messy notes to a reviewed PRD and Jira ready stories, with every requirement traced to its source.", "Stakeholder Simulator: negotiate with three AI stakeholders who each hide a constraint, scored on discovery, trust and tone.", "Launch Readiness: audits a vibecoded app's code and live site against a 26 point checklist, runs a bug tester and an AI premortem panel, then rules in code decide go or no go.", "Decision Memory: finds every decision, owner and reason in meeting notes, flags reversals and answers questions with cited sources."],
-        link: null, photos: ["img/proj-spec-agent.jpg"] },
-      { status: ["live", "On GitHub"], title: "Stakeholder Simulator", org: "AI practice for hard PM conversations", when: "Independent build, Dec 2026",
+      { status: ["live", "PM Toolkit, on GitHub"], title: "Spec Agent", org: "Multi agent PRD generator", when: "PM Toolkit, Dec 2026",
+        sum: "Turns messy notes into a sourced PRD and Jira stories.",
+        rows: [["What it is", "Agentic PRD generator"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Runs on", "Local model (Qwen 2.5 via Ollama), free and offline"]],
+        story: "Spec Agent is the first tool in PM Toolkit, my Windows app of four AI tools for the hard parts of product management. It runs on a free model on your own computer, and one rule runs through every tool: code checks the facts and AI only judges, so no agent grades its own work. Here, you paste call notes, emails or requests, and a team of agents turns them into a PRD you can trust.",
+        points: ["A discovery agent asks questions first and pushes back on vague answers.", "A writer agent drafts the PRD, and every requirement quotes the sentence it came from.", "Code checks sources, goals, scope and risks, while a separate critic agent judges clarity. Drafts are rewritten only while the score improves.", "A planner agent writes Jira ready stories with acceptance criteria, exported as PDF, Word and CSV."],
+        link: { href: "https://github.com/HARSHITSHR/Spec-Agent-by-Harshit-SHroff---An-Agentic-PRD-Generator", label: "View on GitHub" }, photos: ["img/proj-spec-agent.jpg"] },
+      { status: ["live", "PM Toolkit, on GitHub"], title: "Stakeholder Simulator", org: "AI practice for hard PM conversations", when: "PM Toolkit, Dec 2026",
         sum: "A flight simulator for negotiating with stakeholders.",
-        rows: [["What it is", "Negotiation practice with AI stakeholders"], ["Runs on", "Local model via Ollama, Windows desktop app"], ["Part of", "PM Toolkit, also published on its own"]],
-        story: "Hard stakeholder conversations are where junior PMs struggle most, and there is nowhere to practise them. You negotiate with three AI stakeholders, each hiding a constraint you only uncover by asking good questions and keeping their trust. Words matter: a hurtful message costs trust until you repair it.",
-        points: ["Three modes: six hand written scenarios, AI generated tests, or your own real situation.", "A Designer agent writes each test and a separate Reviewer agent checks it is fair and solvable.", "A variety engine keeps tests from repeating a pattern you could learn to game.", "The debrief scores discovery, trust, efficiency, plan, communication and tone, with better ways to say what stung."],
+        rows: [["What it is", "Negotiation practice with AI stakeholders"], ["Part of", "PM Toolkit, also published on its own"], ["Runs on", "Local model via Ollama, Windows desktop app"]],
+        story: "Stakeholder Simulator is the second tool in PM Toolkit, my offline app of four AI tools for product managers. Hard stakeholder conversations are where junior PMs struggle most, and there's nowhere to practise them. You negotiate with three AI stakeholders, each hiding a constraint you only uncover by asking good questions and keeping their trust. Words matter: a hurtful message costs trust until you repair it.",
+        points: ["Three modes: six hand written scenarios, AI generated tests, or your own real situation.", "A designer agent writes each test, and a separate reviewer agent checks it is fair and solvable.", "Trust, sentiment and discoveries are tracked in code, and a variety engine keeps tests from repeating a pattern you could game.", "The debrief scores six areas, from discovery to tone, and rewrites what stung."],
         link: { href: "https://github.com/HARSHITSHR/stakeholder-simulator", label: "View on GitHub" }, photos: [] },
+      { status: ["live", "PM Toolkit, on GitHub"], title: "Launch Readiness", org: "Go or no go audit for vibecoded apps", when: "PM Toolkit, Dec 2026",
+        sum: "Audits an app's code and live site, then decides go or no go.",
+        rows: [["What it is", "Launch readiness audit with a 26 point checklist"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Built for", "Next.js or React, Supabase and Vercel apps"]],
+        story: "Launch Readiness is the third tool in PM Toolkit, my offline app of four AI tools for product managers. Apps built with AI tools reach users fast, and the same gaps ship with them: leaked keys, open database tables, no backups, no rollback plan. Launch Readiness checks the real product and gives a verdict a PM can defend.",
+        points: ["A code scan with fixed rules finds exposed secret keys, tables without row level security, misspelled packages and test accounts.", "An AI code review checks the riskiest files, and every finding must quote a real line of code to count.", "A live check and a bug tester crawl up to 15 pages for security headers, exposed files, page errors, broken links and phone layout problems.", "A premortem panel of up to 8 reviewer agents imagines the launch failed. Rules in code, not AI, make the call: any critical failure means no go."],
+        link: null, photos: [] },
+      { status: ["live", "PM Toolkit, on GitHub"], title: "Decision Memory", org: "Searchable log of product decisions", when: "PM Toolkit, Dec 2026",
+        sum: "Every decision, who made it and why, across meetings.",
+        rows: [["What it is", "Decision log built from meeting notes"], ["Part of", "PM Toolkit, four AI tools for PMs in one desktop app"], ["Runs on", "Local model via Ollama, saved on your computer"]],
+        story: "Decision Memory is the fourth tool in PM Toolkit, my offline app of four AI tools for product managers. Teams forget why they decided things, and decisions quietly get reversed. You add meeting notes, emails or chats, and Decision Memory keeps the full history with sources.",
+        points: ["An extractor agent finds each decision, its owner and its reason, plus open questions and action items.", "Code verifies every quote, merges repeated decisions and flags those with no reason written down.", "A linker agent finds decisions that were later reversed or that conflict.", "Ask questions like \"Why was bulk ordering moved?\" and get answers with citations. Any citation that isn't real is removed."],
+        link: null, photos: [] },
       { status: ["live", "Live"], title: "R.V. Desai Design website", org: "Company website", when: "R.V. Desai Design, 2025",
         sum: "A website I pitched, built and owned for the firm's brand.",
         rows: [["What it is", "Company website"], ["My role", "Pitched, built and owned it"]],
         story: "The firm had no web presence. I pitched a website as a way to build brand recognition with clients, then built it and looked after it.",
         points: ["My own idea, pitched to the founder.", "Built and owned end to end."],
-        link: { href: "https://www.rvdesai.in/", label: "Visit rvdesai.in" }, photos: ["img/proj-rvd-website.jpg"] },
-      { status: ["grade", "A+ grade"], title: "QuickShop Local", org: "Hyperlocal commerce platform", when: "Academic project, Apr 2025",
-        sum: "Inventory, GIS mapping and delivery for local shops.",
-        rows: [["What it is", "Hyperlocal commerce platform prototype"], ["Result", "A+ grade"]],
-        story: "A final year project shaped by a survey of more than 100 people about how they buy from neighbourhood shops. I led the prototype that brought inventory management, GIS mapping and delivery optimisation together.",
-        points: ["100+ participant survey to find pain points.", "Inventory, mapping and delivery in one prototype."],
-        link: null, photos: [] },
-      { status: ["grade", "A+ grade"], title: "FoodWala", org: "Vendor digitisation and food delivery website", when: "Academic project, Mar 2024",
-        sum: "A low cost way for small food vendors to sell online.",
-        rows: [["What it is", "Vendor digitisation and delivery website"], ["Result", "A+ grade"]],
-        story: "Small food vendors lose out on delivery orders because going digital feels expensive. FoodWala is a digital operating model and prototype, backed by market and user flow research, that shows how they can start cheaply.",
-        points: ["Market and user flow research.", "Low cost digitisation strategy and working prototype."],
-        link: null, photos: [] }
+        link: { href: "https://www.rvdesai.in/", label: "Visit rvdesai.in" }, photos: ["img/proj-rvd-website.jpg"] }
     ],
     education: [
       { mono: "SFIT", logo: "img/sfit-logo.jpg", title: "Bachelor of Engineering", org: "St. Francis Institute of Technology", when: "2021 to 2025", res: "Two A+ academic projects, QuickShop Local and FoodWala",
@@ -773,7 +780,8 @@ body.lock{overflow:hidden}
       ],
       outcome: [["Prototype", "built and working, across all four roles"], ["Pitched", "to the CEO and Co Founder"], ["Next", "awaiting leadership approval"]],
       link: { href: "https://claude.ai/artifact/9nMemK8eZ2BP3SpvbVFcno", label: "Open prototype" } },
-    { key: "pmtoolkit", title: "PM Toolkit", tag: "Case study, Independent build", img: "img/proj-spec-agent.jpg",
+    { key: "pmtoolkit", title: "PM Toolkit", tag: "Case study, Independent build", img: "",
+      tools: [["Spec Agent", "Messy notes to a sourced PRD and Jira stories"], ["Stakeholder Simulator", "Negotiation practice with AI stakeholders"], ["Launch Readiness", "Go or no go audit against a 26 point checklist"], ["Decision Memory", "Every decision, owner and reason, with sources"]],
       q: "Four AI tools for the hard parts of product management, free and private on your own computer.",
       stats: [["4", "multi agent tools"], ["100%", "local, runs offline"]],
       res: { k: "live", tag: "Open source", head: "Four working tools in one desktop app", sub: "Runs end to end on a free local model, with no API cost" },
@@ -834,7 +842,8 @@ body.lock{overflow:hidden}
     });
   };
 
-  const shot = c => c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<div class="cbrand"><img src="${esc(c.brand)}" alt=""></div>`;
+  const toolPanel = c => `<div class="ctools">${c.tools.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
+  const shot = c => c.tools ? toolPanel(c) : c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<div class="cbrand"><img src="${esc(c.brand)}" alt=""></div>`;
   cg.innerHTML = CASES.map((c, i) => `<button class="bt ccase c${i} rv" type="button" data-cs="${i}" data-deck aria-label="Read the ${esc(c.title)} case study"><span class="cth" aria-hidden="true">${shot(c)}</span><span class="cbd"><span class="ctt"><span class="cti">${esc(c.title)}</span><span class="ctg">${esc(c.tag.replace(/^Case study, /, ""))}</span></span><span class="cq">${esc(c.q)}</span><span class="cres"><b>${esc(c.res.head)}</b><span class="crs">${esc(c.res.sub)}</span><span class="cstate ${c.res.k}">${esc(c.res.tag)}</span></span></span></button>`).join("") +
     `<div class="cstat rv" aria-label="Status of the four case studies"><div><b>${CASES.length}</b><p>products taken from a problem to a working build</p></div><ul><li>2 live, 1 prototype and 1 in review</li></ul></div>`;
   makeDeck(cg, CASES.map(c => c.title));
@@ -847,7 +856,7 @@ body.lock{overflow:hidden}
     const sh = document.createElement("div"); sh.className = "cssheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", c.title + " case study");
     const body = c.sections.map(([h, kind, v]) => `<h4>${esc(h)}</h4>` + (kind === "p" ? `<p class="t">${esc(v)}</p>` : `<ul>${v.map(x => `<li>${x}</li>`).join("")}</ul>`)).join("");
     sh.innerHTML = `<div class="xw"><button class="x" type="button" aria-label="Close case study">×</button></div>` +
-      (c.img ? `<div class="cshero"><img src="${esc(c.img)}" alt="${esc(c.title)} screenshot"></div>` : `<div class="cshero"><div class="cbrand"><img src="${esc(c.brand)}" alt="${esc(c.title)} logo"></div></div>`) +
+      (c.tools ? `<div class="cshero">${toolPanel(c)}</div>` : c.img ? `<div class="cshero"><img src="${esc(c.img)}" alt="${esc(c.title)} screenshot"></div>` : `<div class="cshero"><div class="cbrand"><img src="${esc(c.brand)}" alt="${esc(c.title)} logo"></div></div>`) +
       `<div class="csb"><div class="ck">${esc(c.tag)}</div><h3>${esc(c.title)}</h3><p class="lead">${esc(c.lead)}</p>` +
       `<div class="csmeta">${c.meta.map(m => `<div><span>${esc(m[0])}</span><p>${esc(m[1])}</p></div>`).join("")}</div>` + body +
       `<h4>${c.key === "rvdcentral" || c.key === "integrity" ? "Where it stands" : "Results"}</h4><div class="csout">${c.outcome.map(o => `<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join("")}</div>` +
