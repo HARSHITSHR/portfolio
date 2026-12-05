@@ -299,6 +299,14 @@ p{margin:0 0 14px}
 .lk.off{cursor:default;opacity:.6}
 .lkacts{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}.lkacts a{text-decoration:none}.lkacts a:hover{text-decoration:underline}.lkacts a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 .csq{margin:22px 0 26px;padding:4px 0 4px 18px;border-left:2px solid var(--acc)}.csq p{margin:0 0 10px;font-size:18px;line-height:1.5;color:var(--ink)}.csqby{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;border:0}.csqby b{color:var(--ink);font-weight:600}.csq a{color:var(--acc-t);font-weight:600;text-decoration:none}.csq a:hover{text-decoration:underline}
+.lorbox{position:fixed;inset:0;z-index:120;background:rgba(5,5,7,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;overscroll-behavior:contain;padding:0 16px 40px}
+.lorbar{position:sticky;top:0;z-index:1;max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;background:linear-gradient(rgba(5,5,7,.96) 70%,rgba(5,5,7,0))}
+.lorbar b{font-size:15px;font-weight:500}.lorbar span{display:flex;gap:16px;align-items:center;flex:none}
+.lorbar a{color:var(--acc-t);font-weight:600;font-size:14.5px;text-decoration:none}.lorbar a:hover{text-decoration:underline}
+.lorbar .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer}
+.lorbar a:focus-visible,.lorbar .x:focus-visible{outline:2px solid var(--acc-t);outline-offset:3px}
+.lorpages{max-width:860px;margin:0 auto;display:grid;gap:16px}
+.lorpages img{width:100%;height:auto;display:block;border-radius:6px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .avail{margin:-4px 0 18px}.avail .cstate{display:inline-block;margin:0;font-size:15px}
 .lk.off:hover{border-color:var(--line)}
 .talk h2{font-size:clamp(44px,8vw,96px);font-weight:200;letter-spacing:-.045em}
@@ -689,7 +697,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { label: "Resume", sub: "One page", acts: [["View my resume", "resume.html"], ["Download PDF", "Harshit_Shroff_Resume.pdf", true]] },
     { label: "LinkedIn", sub: "linkedin.com/in/harshit-shroff29", href: "https://www.linkedin.com/in/harshit-shroff29/" },
     { label: "GitHub", sub: "github.com/HARSHITSHR", href: "https://github.com/HARSHITSHR" },
-    { label: "Recommendation", sub: "Letter from Faclon Labs' COO", href: "Faclon_Labs_Letter_of_Recommendation.pdf" }
+    { label: "Recommendation", sub: "Letter from Faclon Labs' COO", href: "Faclon_Labs_Letter_of_Recommendation.pdf", lor: true }
   ];
 
   /* ===== Helpers ===== */
@@ -896,7 +904,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sh.innerHTML = `<div class="xw"><button class="x" type="button" aria-label="Close case study">×</button></div>` +
       (c.tools ? `<div class="cshero">${toolPanel(c)}</div>` : c.img ? `<div class="cshero"><img src="${esc(c.img)}" alt="${esc(c.title)} screenshot"></div>` : `<div class="cshero"><div class="cbrand"><img src="${esc(c.brand)}" alt="${esc(c.title)} logo"></div></div>`) +
       `<div class="csb"><div class="ck">${esc(c.tag)}</div><h3>${esc(c.title)}</h3><p class="lead">${esc(c.lead)}</p>` +
-      (c.quote ? `<blockquote class="csq"><p>“${esc(c.quote.text)}”</p><div class="csqby"><span><b>${esc(c.quote.by)}</b>, ${esc(c.quote.role)}</span><a href="${esc(c.quote.href)}" target="_blank" rel="noopener">Read the full letter</a></div></blockquote>` : "") +
+      (c.quote ? `<blockquote class="csq"><p>“${esc(c.quote.text)}”</p><div class="csqby"><span><b>${esc(c.quote.by)}</b>, ${esc(c.quote.role)}</span><a href="${esc(c.quote.href)}" data-lor>Read the full letter</a></div></blockquote>` : "") +
       `<div class="csmeta">${c.meta.map(m => `<div><span>${esc(m[0])}</span><p>${esc(m[1])}</p></div>`).join("")}</div>` + body +
       `<h4>${c.key === "rvdcentral" || c.key === "integrity" ? "Where it stands" : "Results"}</h4><div class="csout">${c.outcome.map(o => `<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join("")}</div>` +
       (c.link ? `<a class="cta" href="${esc(c.link.href)}" target="_blank" rel="noopener">${esc(c.link.label)}</a>` : "") + `</div>`;
@@ -956,6 +964,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (l.tel) return `<a class="lk" href="tel:${esc(l.tel)}"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Call</span></a>`;
     if (l.acts) return `<div class="lk"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="lkacts">${l.acts.map(([t, u, dl]) => `<a class="go" href="${esc(u)}"${dl ? " download" : ` target="_blank" rel="noopener"`}>${esc(t)}</a>`).join("")}</span></div>`;
     if (!l.href) return `<div class="lk off"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Link to add</span></div>`;
+    if (l.lor) return `<a class="lk" href="${esc(l.href)}" data-lor><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Read</span></a>`;
     return `<a class="lk" href="${esc(l.href)}" target="_blank" rel="noopener"><span><b>${esc(l.label)}</b><small>${esc(l.sub)}</small></span><span class="go">Open</span></a>`;
   }).join("");
   const copyBtn = document.querySelector("[data-copy]");
@@ -965,6 +974,21 @@ document.addEventListener("DOMContentLoaded", () => {
     catch (e) { m.textContent = "Select to copy"; }
     setTimeout(() => { m.textContent = "Copy"; }, 2000);
   });
+
+  /* ===== Recommendation letter: opens on the page as images, so no browser downloads the PDF ===== */
+  const LOR = { title: "Letter of recommendation, Faclon Labs", pages: ["img/lor-faclon-1.webp", "img/lor-faclon-2.webp"], pdf: "Faclon_Labs_Letter_of_Recommendation.pdf" };
+  const openLetter = back => {
+    const box = document.createElement("div");
+    box.className = "lorbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", LOR.title);
+    box.innerHTML = `<div class="lorbar"><b>${esc(LOR.title)}</b><span><a href="${esc(LOR.pdf)}" download>Download PDF</a><button class="x" type="button" aria-label="Close letter">✕</button></span></div><div class="lorpages">${LOR.pages.map((p, n) => `<img src="${esc(p)}" alt="${esc(LOR.title)}, page ${n + 1} of ${LOR.pages.length}" width="1400" height="1978"${n ? ' loading="lazy"' : ""}>`).join("")}</div>`;
+    const wasLocked = document.body.classList.contains("lock");
+    const close = () => { box.remove(); if (!wasLocked) document.body.classList.remove("lock"); if (back) back.focus({ preventScroll: true }); };
+    box.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); close(); } });
+    box.addEventListener("click", e => { if (e.target === box || e.target.classList.contains("lorpages") || e.target.closest(".x")) close(); });
+    document.body.appendChild(box); document.body.classList.add("lock");
+    box.querySelector(".x").focus({ preventScroll: true });
+  };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-lor]"); if (!a) return; e.preventDefault(); openLetter(a); });
 
   /* ===== Cube line: scrubbed by scroll position, smoothed every frame ===== */
   const revealEl = document.getElementById("reveal");
